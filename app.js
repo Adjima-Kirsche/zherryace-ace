@@ -58,7 +58,7 @@
     $("navBrandName").textContent = p.brandName;
     $("footerBrand").textContent = p.brandName;
     $("footerYear").textContent = new Date().getFullYear();
-    $("heroAvailability").textContent = p.availability || "Open for Commissions";
+    $("heroAvailability").textContent = p.availability || "Commissions Closed";
     $("heroLocation").textContent = (p.location || "Thailand").toUpperCase();
     $("heroDisplayName").textContent = p.displayName;
     $("heroRole").textContent = p.role;

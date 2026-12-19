@@ -8,7 +8,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     "brandName": "zherryace",
     "displayName": "Cherry (zherryace)",
     "role": "Digital Artist & Traditional Sketch Illustrator",
-    "availability": "Open for Commissions",
+    "availability": "Commissions Closed",
     "location": "Thailand",
     "avatar": "images/profile/665731b6-1af2-4fe9-8a9e-bc18db5c629d.png",
     "tagline": "Blending hand-drawn graphite structure with bold digital storytelling.",
