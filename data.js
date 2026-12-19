@@ -129,6 +129,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "872c3836-403d-4c52-9b6e-b43b161a0545",
+      "title": "Kiewe",
+      "category": "drawing",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/c6cf966c-ff3f-42d1-a389-7e4687c0c064.jpg"
+    },
+    {
       "id": "40e62030-d161-4b89-b280-cac1eac0585b",
       "title": "Tom Holland's portrait",
       "category": "drawing",
