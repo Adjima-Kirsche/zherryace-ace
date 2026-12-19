@@ -129,6 +129,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "8c677466-4f58-40c8-800b-b29b9f8d3b28",
+      "title": "My pal",
+      "category": "doodle-art",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/1085d1eb-120d-4bcf-bc51-def45dd25b09.jpg"
+    },
+    {
       "id": "872c3836-403d-4c52-9b6e-b43b161a0545",
       "title": "Kiewe",
       "category": "drawing",
