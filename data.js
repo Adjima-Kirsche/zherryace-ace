@@ -119,6 +119,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "7d00895b-f0bc-4673-b78f-f034360e13bb",
+      "title": "MEGA CHARIZARD X",
+      "category": "digital-artist",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/aaa30179-8c94-40c8-961a-8f17c6190eac.jpg"
+    },
+    {
       "id": "4d13cbbc-baa9-4094-a0c9-8d9ed74fce3d",
       "title": "Rowlet Family",
       "category": "digital-artist",
