@@ -129,6 +129,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "395ec8fb-a8ca-456c-9560-5f703dad6b76",
+      "title": "The faint of Johnny",
+      "category": "drawing",
+      "year": "2026",
+      "medium": "",
+      "description": "Pieta referenced",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/78d03cc0-5fe3-4f76-9194-e6c17fd7c122.jpg"
+    },
+    {
       "id": "5df287b7-69ae-4e43-b603-a3ac5c690118",
       "title": "Gyro the concouror",
       "category": "drawing",
