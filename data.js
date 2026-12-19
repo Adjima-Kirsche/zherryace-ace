@@ -115,7 +115,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
       "id": "drawing",
       "label": "Sketchbook",
       "folder": "images/drawing/",
-      "description": "Casual sketches, anatomy studies, and spontaneous drawings. A space to explore, experiment, and enjoy the process of drawing."
+      "description": "Casual sketches, gesture drawings, and anatomy studies, often completed within 10 minutes. Focused on movement, structure, and spontaneous expression rather than polished details."
     },
     {
       "id": "doodle-art",
