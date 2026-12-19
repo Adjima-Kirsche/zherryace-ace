@@ -1,0 +1,53 @@
+<!doctype html><html lang="th"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>กู้ผลงาน | zherryace</title>
+<style>
+body{max-width:780px;margin:5vh auto;padding:0 20px 60px;background:#f6f5f3;color:#222;font:17px/1.65 system-ui}b{color:#ac2632}h1,h2{line-height:1.35}section{border-radius:18px;padding:20px;margin:18px 0;background:white}button,a{display:inline-block;font:inherit;font-size:16px;cursor:pointer;padding:10px 16px;border:none;background:#242426;color:white;border-radius:10px;text-decoration:none;margin:5px 6px 5px 0}button{background:#ad2834}article{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:14px 0;border-top:1px solid #ddd;overflow-wrap:anywhere}img{width:110px;height:100px;object-fit:contain;background:#eee}small{color:#555}
+</style>
+<main><b>zherryace / RECOVERY</b><h1>กู้ผลงานจาก Edit Studio เดิม</h1>
+<p>เปิดด้วยเครื่อง เบราว์เซอร์ และโปรไฟล์เดิมที่เคยเพิ่มรูป หน้านี้อ่านเฉพาะข้อมูลในเบราว์เซอร์นี้ ไม่มีการอัปโหลดหรือแก้ไขข้อมูลเดิม</p>
+<button id="scan">ค้นหางานในเครื่องนี้</button>
+<div id="result" aria-live="polite"></div>
+<p>ถ้าเจองาน ให้เก็บไฟล์สำรองไว้ก่อน แล้วเปิด Studio ส่วนตัว เลือก Backup &amp; GitHub → Import เพื่อโหลดไฟล์ JSON หากมีงานใหม่ใน Studio ให้สำรองงานใหม่ก่อน เพราะการนำเข้าจะแทนที่รายการใน Studio</p>
+<small>หากไม่พบงาน อย่าล้างข้อมูลเว็บไซต์ ลองตรวจเบราว์เซอร์หรือโปรไฟล์อื่นที่เคยใช้ หากเจอสองชุดให้เก็บสำรองทั้งคู่</small></main>
+<script>
+const scan=document.getElementById('scan'),result=document.getElementById('result');
+function readDB(){
+ return new Promise((resolve,reject)=>{
+ const req=indexedDB.open('zherryace_portfolio_db');
+ req.onupgradeneeded=()=>{req.transaction.abort();resolve(null)};
+ req.onerror=req.onblocked=()=>reject(Error());
+ req.onsuccess=()=>{
+ const db=req.result;
+ try{
+ const q=db.transaction('state','readonly').objectStore('state').get('portfolio_override');
+ q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(Error());
+ }catch(e){reject(e)}finally{db.close()}
+ }
+ })
+}
+function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.appendChild(el);return el}
+function save(parent,name,text,href){const a=add(parent,'a',text);a.download=name;a.href=href}
+function display(state,label){
+ const box=add(result,'section','');add(box,'h2',label);
+ if(!state?.works || !Array.isArray(state.works)){add(box,'p','ไม่พบรายการที่บันทึกไว้ในส่วนนี้');return}
+ const items=state.works.filter(w=>!/^images\/(digital-artist|drawing|manga|teaching-kids|doodle-art)\/sample-0[123]\.svg$/.test(w.image));
+ add(box,'p','พบ '+items.length+' งานเมื่อซ่อนรูปตัวอย่าง ไฟล์สำรองจะเก็บข้อมูลเดิมทั้งหมด');
+ const backup=add(box,'button','ดาวน์โหลดไฟล์สำรอง JSON');
+ backup.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='zherryace-'+label+'-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),60000)};
+ items.forEach((w,i)=>{
+ const row=add(box,'article','');const m=/^data:image\/(png|jpeg|webp|gif|avif|bmp|svg\+xml);base64,/i.exec(w.image);
+ if(m){const img=add(row,'img','');img.alt='รูปที่ '+(i+1);img.loading='lazy';img.src=w.image}
+ add(row,'strong',w.title||'ผลงาน '+(i+1));
+ if(m)save(row,'art-'+(i+1)+'.'+m[1].split('+')[0],'บันทึกรูป',w.image);
+ else add(row,'small','ตรวจสอบพาธรูปในไฟล์สำรอง');
+ })
+}
+scan.onclick=async()=>{
+ scan.disabled=true;result.textContent='กำลังตรวจสอบ…';
+ const all=await Promise.allSettled([readDB(),Promise.resolve().then(()=>JSON.parse(localStorage.getItem('zherryace_portfolio_override_v1')))]);
+ result.textContent='';all.forEach((x,i)=>{const label=['IndexedDB','LocalStorage'][i];if(x.status==='fulfilled')display(x.value,label);else add(result,'p','อ่าน '+label+' ไม่สำเร็จ ลองปิดแท็บอื่นของเว็บนี้แล้วค้นหาอีกครั้ง')});scan.disabled=false
+};
+</script></html>
