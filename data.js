@@ -120,7 +120,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
   "works": [
     {
       "id": "97b472f6-ebdb-44c2-822b-86660cd32314",
-      "title": "1000047201",
+      "title": "Bokuto-san",
       "category": "drawing",
       "year": "2024",
       "medium": "",
