@@ -119,6 +119,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "1d5e546c-e626-4b71-940d-9d41b82b3472",
+      "title": "Kuroo",
+      "category": "digital-artist",
+      "year": "2022",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/a6ea3c04-735d-4687-a408-dc629ab299d6.jpg"
+    },
+    {
       "id": "b4b0ffb7-02a8-4b02-8d1a-1a0db3f43ca2",
       "title": "Doffy",
       "category": "digital-artist",
