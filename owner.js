@@ -11,6 +11,7 @@
   }
   function lock() {
     clearTimeout(timer);
+    $('draftList').replaceChildren();
     token = ''; snapshot = null; $('key').value = '';
     thumbnails.forEach(url=>URL.revokeObjectURL(url)); thumbnails.clear();
     $('studio').hidden = $('logout').hidden = true;
@@ -111,9 +112,66 @@
     if(src) $('preview').src=src;
     else $('preview').removeAttribute('src');
   }
+  let currentDraft = null;
+  function drafts(action) {
+    return new Promise((resolve,reject)=>{
+      const request = indexedDB.open('zherryace-owner-drafts',1);
+      request.onupgradeneeded = ()=>request.result.createObjectStore('works',{keyPath:'id'});
+      request.onerror = ()=>reject(request.error);
+      request.onsuccess = ()=>{
+        const db = request.result;
+        const tx = db.transaction('works','readwrite');
+        const result = action(tx.objectStore('works'));
+        tx.oncomplete = ()=>resolve(result.result);
+        tx.onabort = ()=>reject(tx.error);
+        db.close();
+      };
+    });
+  }
+  async function showDrafts() {
+    const rows = await drafts(store=>store.getAll());
+    if (!token) return;
+    $('draftList').replaceChildren();
+    $('drafts').hidden = !rows.length;
+    for (const row of rows) {
+      const line = document.createElement('article');
+      const open = document.createElement('button');
+      open.textContent = 'เปิดร่าง · ' + row.work.title;
+      open.onclick = ()=>{
+        const existing = snapshot.data.works.find(w=>w.id===row.work.id);
+        if (existing && !row.original) return message('พบผลงานนี้บน GitHub แล้ว ตรวจสอบรายการก่อนบันทึกอีกครั้ง',true);
+        if (row.original && JSON.stringify(existing)!==JSON.stringify(row.original))
+          return message('ผลงานบนเว็บเปลี่ยนแล้ว กรุณาตรวจสอบก่อนแก้ไข',true);
+        reset();
+        currentDraft = row;
+        editing = existing || null;
+        fields.forEach(id=>$(id).value=row.work[id]||'');
+        $('tags').value=row.work.tags.join(', ');
+        $('featured').checked=row.work.featured;
+        $('heading').textContent='แก้ไขร่าง';
+        if (row.file) {
+          previewUrl=URL.createObjectURL(row.file);
+          $('preview').src=previewUrl;
+          $('preview').hidden=false;
+        } else preview(source(row.work));
+        $('heading').scrollIntoView({block:'center'});
+      };
+      const remove = document.createElement('button');
+      remove.textContent='ลบร่าง';
+      remove.onclick=async()=>{
+        if (!confirm('ลบร่างนี้จากเครื่องหรือไม่?')) return;
+        await drafts(store=>store.delete(row.id));
+        if(currentDraft?.id===row.id) reset();
+        await showDrafts();
+      };
+      line.append(open,remove);
+      $('draftList').append(line);
+    }
+  }
   function reset() {
+    currentDraft = null;
     editing=null; $('editor').reset(); $('year').value=String(new Date().getFullYear());
-    $('heading').textContent='เพิ่มผลงาน'; $('save').textContent='เผยแพร่รูป';
+    $('heading').textContent='เพิ่มผลงาน'; $('save').textContent='บันทึกภาพ';
     preview('');
   }
   const thumbnails = new Map();
@@ -155,6 +213,7 @@
       }
       render();$('login').hidden=true;$('logout').hidden=$('studio').hidden=false;
       message('ยืนยันบัญชีเจ้าของแล้ว');
+      showDrafts().catch(()=>{});
     }catch(e){token='';throw e}
   });
   $('key').onkeydown=e=>{if(e.key==='Enter')$('unlock').click()};
@@ -163,6 +222,7 @@
   $('cancel').onclick=reset;
   $('file').onchange=()=>{
     const f=$('file').files[0];
+    if(currentDraft) currentDraft.file=null;
     preview(editing?source(editing):'');
     if(!f)return;
     if(!['image/png','image/jpeg','image/webp'].includes(f.type)||!f.size||f.size>10*1024*1024){
@@ -173,10 +233,11 @@
   };
   $('editor').onsubmit=e=>{
     e.preventDefault();
+    if (busy || !token) return;
     run(async()=>{
-      const f=$('file').files[0];
+      const f=$('file').files[0] || currentDraft?.file;
       if(!f&&!editing) throw Error('เลือกรูปที่จะเผยแพร่ก่อน');
-      const next=editing?{...editing}:{id:crypto.randomUUID()};
+      const next=editing?{...editing}:{id:currentDraft?.work.id || crypto.randomUUID()};
       fields.forEach(id=>next[id]=$(id).value.trim());
       if(!next.title)throw Error('ใส่ชื่อผลงานก่อน');
       next.tags=$('tags').value.split(',').map(t=>t.trim()).filter(Boolean);
@@ -186,9 +247,26 @@
         const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[f.type];
         next.image='images/works/'+crypto.randomUUID()+'.'+ext;
       }
-      if(!confirm('เผยแพร่ “'+next.title+'” ลง GitHub และเว็บไซต์สาธารณะหรือไม่?')){message('ยังไม่ได้เผยแพร่');return}
-      if(f)thumbnails.set(next.image,URL.createObjectURL(f));
-      await publish(next,editing,f);
+      const draft = {id:currentDraft?.id || next.id,work:next,original:editing,file:f};
+      $('save').textContent='กำลังบันทึก…';
+      try {
+        if(f) thumbnails.set(next.image,URL.createObjectURL(f));
+        await publish(next,editing,f);
+      } catch (error) {
+        currentDraft=draft;
+        try {
+          await drafts(store=>store.put(draft));
+          await showDrafts();
+        } catch {
+          throw Error('ยังยืนยันการบันทึกไม่ได้ โปรดเปิดหน้านี้ไว้ · '+error.message);
+        }
+        throw Error('เก็บร่างในเครื่องแล้ว · '+error.message);
+      } finally {
+        $('save').textContent=editing?'บันทึกการแก้ไข':'บันทึกภาพ';
+      }
+      if (typeof indexedDB !== 'undefined') {
+        await drafts(store=>store.delete(draft.id)).then(showDrafts).catch(()=>{});
+      }
     });
   };
 })();

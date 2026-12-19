@@ -43,6 +43,7 @@ button{border:0;background:#ededea;padding:9px 15px;border-radius:12px;cursor:po
 <small>OWNER / Adjima-Kirsche</small>
 <h1>คลังผลงาน</h1>
 <p>บันทึกลง GitHub โดยตรง รูปและประวัติการแก้ไขเป็นสาธารณะ ลบจากหน้าเว็บแล้วไฟล์เก่าอาจยังอยู่ในประวัติ Git</p>
+<div id="drafts" hidden><h2>ร่างในเครื่องนี้</h2><div id="draftList"></div></div>
 <div id="layout">
 <form id="editor">
 <h2 id="heading">เพิ่มผลงาน</h2>
@@ -55,8 +56,9 @@ button{border:0;background:#ededea;padding:9px 15px;border-radius:12px;cursor:po
 <label>คำบรรยาย<textarea id="description" rows="3" maxlength="4000"></textarea></label>
 <label>แท็ก คั่นด้วยจุลภาค<input id="tags" maxlength="500"></label>
 <label><input type="checkbox" id="featured"> แสดงเป็นภาพเด่น</label>
-<button class="primary" type="submit" id="save">เผยแพร่รูป</button> <button type="button" id="cancel">ล้างแบบฟอร์ม</button>
+<p><small>กดบันทึกเพื่อเผยแพร่ทันที หากอัปโหลดไม่ได้ ระบบจะลองเก็บร่างไว้ในเบราว์เซอร์นี้</small></p>
+<button class="primary" type="submit" id="save">บันทึกภาพ</button> <button type="button" id="cancel">ล้างแบบฟอร์ม</button>
 </form>
 <aside><h2 id="count"></h2><div id="list"></div><p><a href="./recover.html" target="_blank" rel="noopener">กู้รูปที่เคยบันทึกในเว็บเดิม ↗</a></p></aside>
 </div></div></main>
-<script src="owner.js" defer></script></body></html>
+<script src="owner.js?v=save2" defer></script></body></html>
