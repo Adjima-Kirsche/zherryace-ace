@@ -119,6 +119,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "d3fe7a94-b886-4369-8f6d-c147056593c8",
+      "title": "Diosour Brando",
+      "category": "digital-artist",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": true,
+      "image": "images/works/c072a1f5-1d36-4bb8-a009-9e1dc6e53ad6.jpg"
+    },
+    {
       "id": "0d804e90-748d-4617-8ba4-9997e9c6f1c3",
       "title": "Diosour",
       "category": "digital-artist",
