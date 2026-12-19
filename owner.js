@@ -37,7 +37,13 @@
     });
     if (!response.ok) {
       const errors = {401:'Token ไม่ถูกต้องหรือหมดอายุ',403:'ตรวจสิทธิ์ Contents ของ Token และข้อจำกัด GitHub',404:'ตรวจว่าเลือกคลัง zherryace-ace ไว้ใน Token',409:'มีการแก้ไขซ้อนกัน กรุณาโหลดหน้าใหม่',422:'GitHub ไม่รับการเปลี่ยนแปลง กรุณาตรวจเวอร์ชันล่าสุดก่อนลองใหม่'};
-      throw Error(errors[response.status] || 'GitHub ตอบกลับ '+response.status);
+      const step = path.endsWith('/git/blobs') ? 'อัปโหลดไฟล์ภาพ' :
+        path.endsWith('/git/trees') ? 'เตรียมไฟล์สำหรับบันทึก' :
+        path.endsWith('/git/commits') ? 'สร้างรายการบันทึก' :
+        method === 'PATCH' ? 'เผยแพร่ไปยัง main' : 'อ่านข้อมูล';
+      const detail = response.headers.get('x-accepted-github-permissions');
+      throw Error(step + ' ไม่สำเร็จ (HTTP ' + response.status + ') · ' + (errors[response.status] || 'GitHub ปฏิเสธคำขอ') +
+        (detail ? ' · สิทธิ์ที่ GitHub ระบุ: ' + detail : ''));
     }
     return response.json();
   }
