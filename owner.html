@@ -43,7 +43,7 @@ button{border:0;background:#ededea;padding:9px 15px;border-radius:12px;cursor:po
 <small>OWNER / Adjima-Kirsche</small>
 <h1>คลังผลงาน</h1>
 <p>บันทึกลง GitHub โดยตรง รูปและประวัติการแก้ไขเป็นสาธารณะ ลบจากหน้าเว็บแล้วไฟล์เก่าอาจยังอยู่ในประวัติ Git</p>
-<div id="drafts" hidden><h2>ร่างในเครื่องนี้</h2><div id="draftList"></div></div>
+<details id="profilePanel" open style="margin:18px 0"><summary><strong>Edit Profile · แก้ไขโปรไฟล์</strong></summary><form id="profileEditor" style="margin-top:12px"><img id="profilePreview" alt="รูปโปรไฟล์" style="width:120px;height:120px;object-fit:cover;border-radius:50%"><label>เปลี่ยนรูปโปรไฟล์<input id="profileFile" type="file" accept="image/jpeg,image/png,image/webp"></label><small>JPG, PNG หรือ WebP สูงสุด 10 MB รูปที่บันทึกจะเผยแพร่สาธารณะ</small><label>ชื่อที่แสดง<input id="profileName" required maxlength="160"></label><label>ประสบการณ์วาดภาพ (ปี)<input id="profileYears" required maxlength="20"></label><label>แนะนำตัว<textarea id="profileBio" rows="4" maxlength="4000"></textarea></label><button class="primary" type="submit">Save Profile · บันทึกโปรไฟล์</button></form></details><div id="drafts" hidden><h2>ร่างในเครื่องนี้</h2><div id="draftList"></div></div>
 <div id="layout">
 <form id="editor">
 <h2 id="heading">เพิ่มผลงาน</h2>
@@ -61,4 +61,4 @@ button{border:0;background:#ededea;padding:9px 15px;border-radius:12px;cursor:po
 </form>
 <aside><h2 id="count"></h2><div id="list"></div><p><a href="./recover.html" target="_blank" rel="noopener">กู้รูปที่เคยบันทึกในเว็บเดิม ↗</a></p></aside>
 </div></div></main>
-<script src="owner.js?v=save2" defer></script></body></html>
+<script src="owner.js?v=profile3" defer></script></body></html>

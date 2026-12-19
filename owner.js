@@ -17,7 +17,7 @@
     $('studio').hidden = $('logout').hidden = true;
     $('login').hidden = false;
     $('list').replaceChildren();
-    reset();
+    reset(); $('profileEditor').reset(); $('profilePreview').removeAttribute('src'); if(profileObjectUrl) URL.revokeObjectURL(profileObjectUrl); profileObjectUrl=null;
   }
   function touch() {
     clearTimeout(timer);
@@ -99,11 +99,11 @@
   }
   async function run(action) {
     if (busy) return;
-    busy=true; $('layout').inert=true; $('logout').disabled=$('unlock').disabled=true;
+    busy=true; $('layout').inert=true; $('profileEditor').inert=true; $('logout').disabled=$('unlock').disabled=true;
     message('กำลังติดต่อ GitHub…');
     try { await action() }
     catch(e) {message(e instanceof TypeError ? 'ติดต่อ GitHub ไม่สำเร็จ ตรวจสอบรายการใน GitHub ก่อนลองซ้ำ' : e.message,true)}
-    finally { busy=false; $('layout').inert=false; $('logout').disabled=$('unlock').disabled=false;touch() }
+    finally { busy=false; $('layout').inert=false; $('profileEditor').inert=false; $('logout').disabled=$('unlock').disabled=false;touch() }
   }
   function preview(src) {
     if(previewUrl) URL.revokeObjectURL(previewUrl);
@@ -112,6 +112,59 @@
     if(src) $('preview').src=src;
     else $('preview').removeAttribute('src');
   }
+  let profileObjectUrl;
+  function renderProfileEditor(){
+    const p=snapshot.data.profile;
+    if(profileObjectUrl) URL.revokeObjectURL(profileObjectUrl);
+    profileObjectUrl=null;
+    $('profileEditor').reset();
+    $('profilePreview').src=thumbnails.get(p.avatar)||p.avatar;
+    $('profileName').value=p.displayName||'';
+    $('profileYears').value=p.yearsActive||'22';
+    $('profileBio').value=p.bio||'';
+  }
+  $('profileFile').onchange=()=>{
+    if(profileObjectUrl) URL.revokeObjectURL(profileObjectUrl);
+    profileObjectUrl=null;
+    const f=$('profileFile').files[0];
+    $('profilePreview').src=thumbnails.get(snapshot.data.profile.avatar)||snapshot.data.profile.avatar;
+    if(!f)return;
+    if(!['image/jpeg','image/png','image/webp'].includes(f.type)||!f.size||f.size>10*1024*1024){
+      $('profileFile').value='';message('เลือกรูป JPG, PNG หรือ WebP ขนาดไม่เกิน 10 MB',true);return;
+    }
+    profileObjectUrl=URL.createObjectURL(f);
+    $('profilePreview').src=profileObjectUrl;
+  };
+  $('profileEditor').onsubmit=e=>{
+    e.preventDefault();
+    if(busy||!token)return;
+    run(async()=>{
+      const old=snapshot;
+      if((await api(repo+'/git/ref/heads/main')).object.sha!==old.head)throw Error('มีการอัปเดตจากที่อื่น กรุณาโหลดหน้าใหม่');
+      const profile={...old.data.profile,displayName:$('profileName').value.trim(),yearsActive:$('profileYears').value.trim(),bio:$('profileBio').value.trim()};
+      if(!profile.displayName||!profile.yearsActive)throw Error('กรอกชื่อและประสบการณ์ก่อน');
+      const entries=[];
+      const f=$('profileFile').files[0];
+      if(f){
+        await $('profilePreview').decode();
+        const encoded=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;reader.readAsDataURL(f)});
+        const blob=await api(repo+'/git/blobs','POST',{encoding:'base64',content:encoded});
+        profile.avatar='images/profile/'+crypto.randomUUID()+'.'+({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[f.type]);
+        entries.push({path:profile.avatar,mode:'100644',type:'blob',sha:blob.sha});
+      }
+      const data={...old.data,profile};
+      entries.push({path:'data.js',mode:'100644',type:'blob',content:old.prefix+JSON.stringify(data,null,2)+';\n'});
+      const tree=await api(repo+'/git/trees','POST',{base_tree:old.tree,tree:entries});
+      if(tree.sha===old.tree)return message('ข้อมูลยังเหมือนเดิม');
+      const commit=await api(repo+'/git/commits','POST',{tree:tree.sha,parents:[old.head],message:'Update artist profile'});
+      const ref=await api(repo+'/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});
+      if(ref.object.sha!==commit.sha)throw Error('ตรวจสอบผลการบันทึกใน GitHub');
+      if(f)thumbnails.set(profile.avatar,URL.createObjectURL(f));
+      snapshot={...old,head:commit.sha,tree:tree.sha,data};
+      renderProfileEditor();
+      message('บันทึกโปรไฟล์ใน GitHub แล้ว ✓');
+    });
+  };
   let currentDraft = null;
   function drafts(action) {
     return new Promise((resolve,reject)=>{
@@ -211,7 +264,7 @@
         $('category').replaceChildren(...snapshot.data.categories.filter(c=>c.id!=='all').map(c=>new Option(c.label,c.id)));
         reset();
       }
-      render();$('login').hidden=true;$('logout').hidden=$('studio').hidden=false;
+      render();renderProfileEditor();$('login').hidden=true;$('logout').hidden=$('studio').hidden=false;
       message('ยืนยันบัญชีเจ้าของแล้ว');
       showDrafts().catch(()=>{});
     }catch(e){token='';throw e}

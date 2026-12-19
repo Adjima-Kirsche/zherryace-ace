@@ -14,7 +14,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     "tagline": "Blending hand-drawn graphite structure with bold digital storytelling.",
     "bio": "I'm a visual artist exploring the bridge between expressive traditional pencil linework and atmospheric digital illustration. From anatomy studies and directional hatching to comic storyboards, spontaneous doodles, and art workshops for young creators, every piece starts with strong structure and clear visual storytelling.",
     "bioSecondary": "พอร์ตโฟลิโอรวบรวมงานวาดมือ ลายเส้นสเก็ต งานดิจิทัลอาร์ต มังงะ ดูเดิล และกิจกรรมสอนศิลปะ",
-    "yearsActive": "5+",
+    "yearsActive": "22",
     "signatureStyles": [
       {
         "name": "Cherry Linework",
@@ -93,7 +93,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     },
     {
       "id": "digital-artist",
-      "label": "Digital Artist",
+      "label": "Digital Art",
       "folder": "images/digital-artist/"
     },
     {

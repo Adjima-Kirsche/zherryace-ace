@@ -69,7 +69,7 @@
 
     $("aboutBio").textContent = p.bio;
     $("aboutBioSecondary").textContent = p.bioSecondary || "";
-    $("statYearsActive").textContent = p.yearsActive || "5+";
+    $("statYearsActive").textContent = p.yearsActive || "22";
     $("statWorksCount").textContent = (data.works || []).length;
     const realCats = (data.categories || []).filter((c) => c.id !== "all");
     $("statCategoriesCount").textContent = realCats.length;
