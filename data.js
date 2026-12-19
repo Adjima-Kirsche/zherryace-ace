@@ -129,6 +129,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "40e62030-d161-4b89-b280-cac1eac0585b",
+      "title": "Tom Holland's portrait",
+      "category": "drawing",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/abc0dc42-d358-4e41-82bc-3fdc48924f34.jpg"
+    },
+    {
       "id": "395ec8fb-a8ca-456c-9560-5f703dad6b76",
       "title": "The faint of Johnny",
       "category": "drawing",
