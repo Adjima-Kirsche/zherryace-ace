@@ -90,18 +90,6 @@
       )
       .join("");
 
-    // Disciplines list in About
-    $("aboutDisciplines").innerHTML = realCats
-      .map(
-        (c) => `
-        <li>
-          <span>${escapeHtml(c.label)}</span>
-          <code>${escapeHtml(c.folder)}</code>
-        </li>
-      `
-      )
-      .join("");
-
     renderSocials();
   }
 

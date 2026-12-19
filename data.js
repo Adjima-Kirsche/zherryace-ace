@@ -27,9 +27,9 @@ window.DEFAULT_PORTFOLIO_DATA = {
         "description": "Saturated flat colors with strong complementary contrast, like red and blue on green. No gradients, just clear shapes that pop on the feed."
       },
       {
-        "name": "Heavy Outline Linework",
-        "subtitle": "เส้นขอบดำหนา",
-        "description": "Thick black outlines and graphic shapes, inspired by Raúl Urias."
+        "name": "Deep Navy Linework",
+        "subtitle": "ลายเส้นสีน้ำเงินเข้ม",
+        "description": "Bold, expressive outlines in deep navy and midnight blue rather than pure black. Colored linework defines graphic shapes while complementing vibrant palettes and textured illustration."
       },
       {
         "name": "Characters with a Story",

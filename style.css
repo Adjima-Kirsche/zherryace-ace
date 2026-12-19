@@ -1318,3 +1318,7 @@ textarea {
   .form-row-2 { grid-template-columns: 1fr; }
   .search-box input { width: 130px; }
 }
+
+/* About section without the former Core Disciplines tile. */
+.about-bento { grid-template-columns: minmax(0, 1fr); }
+.about-bento .about-main { grid-column: 1 / -1; }
