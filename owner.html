@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://api.github.com; img-src 'self' blob: data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Owner Studio · zherryace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f2;color:#20201f;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:20px clamp(14px,4vw,40px) 80px}
+nav,.row,article{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{justify-content:space-between;margin-bottom:32px}
+a{color:inherit;text-underline-offset:4px}b{letter-spacing:-.5px;font-size:20px}b:before{content:'●';color:#d63036;margin-right:7px}
+section,form,aside{border:1px solid #dfdfdc;background:white;padding:clamp(16px,3vw,32px);border-radius:22px}
+#login{max-width:550px;margin:6vh auto 0}small,summary{color:#605f5d}summary{cursor:pointer}h1,h2{line-height:1.35;letter-spacing:-1px;margin:6px 0 12px}
+label{display:block;margin:12px 0;font-weight:600}input,select,textarea,button{font:inherit;color:inherit}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;border:1px solid #c9c8c5;padding:9px 12px;border-radius:10px;margin-top:4px;background:white;font-weight:400}
+button{border:0;background:#ededea;padding:9px 15px;border-radius:12px;cursor:pointer;font-weight:600}button:disabled{opacity:.55;cursor:wait}
+.primary{background:#20201f;color:white}.danger{color:#b4212b;background:#fff0ef}#status{position:sticky;top:8px;z-index:1;background:#e2f2e9;padding:12px 16px;border-radius:14px}#status:empty{display:none}#status.error{background:#ffe3df;color:#821f14}
+#layout{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start;margin-top:18px}#layout>*{min-width:0}
+.row>*{flex:1;min-width:0}article{padding:14px 0;border-bottom:1px solid #ddd}article img{width:72px;height:72px;object-fit:cover;border-radius:12px}article div{flex:1;min-width:130px;overflow-wrap:anywhere}article button{font-size:14px;margin:4px 6px 0 0}
+#preview{max-height:290px;max-width:100%;border-radius:10px}#login button{width:100%;margin-bottom:12px}
+@media(max-width:740px){#layout{grid-template-columns:1fr}nav{margin-bottom:16px}}
+</style>
+</head>
+<body><main>
+<nav><b>zherryace</b><a href="./" target="_blank" rel="noopener">ดูเว็บสาธารณะ ↗</a><button id="logout" hidden>ออกจากระบบ</button></nav>
+<p role="status" aria-live="polite" id="status"></p>
+<section id="login">
+<small>OWNER STUDIO / Adjima-Kirsche</small>
+<h1>จัดการผลงาน</h1>
+<p>ใช้ Fine-grained token ของเจ้าของ GitHub เท่านั้น เก็บรหัสไว้กับตัวเองและอย่าส่งให้ใคร</p>
+<label>GitHub token<input id="key" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="github_pat_…"></label>
+<button type="button" id="unlock" class="primary">เข้า Studio</button>
+<details><summary>ครั้งแรก สร้าง Token อย่างไร</summary>
+<ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">สร้าง Fine-grained token ↗</a> ตั้งชื่อ Portfolio และกำหนดวันหมดอายุสั้น ๆ</li>
+<li>เลือก Only select repositories แล้วเลือก zherryace-ace เพียงคลังเดียว</li>
+<li>เพิ่มสิทธิ์ Contents เป็น Read and write แล้วกด Generate token</li>
+<li>คัดลอกมาวางด้านบนเฉพาะหน้า owner.html บน adjima-kirsche.github.io เท่านั้น เว็บเก็บรหัสในหน่วยความจำของแท็บนี้จนกว่าจะออกจากระบบหรือโหลดหน้าใหม่</li></ol></details>
+</section>
+<div id="studio" hidden>
+<small>OWNER / Adjima-Kirsche</small>
+<h1>คลังผลงาน</h1>
+<p>บันทึกลง GitHub โดยตรง รูปและประวัติการแก้ไขเป็นสาธารณะ ลบจากหน้าเว็บแล้วไฟล์เก่าอาจยังอยู่ในประวัติ Git</p>
+<div id="layout">
+<form id="editor">
+<h2 id="heading">เพิ่มผลงาน</h2>
+<label>รูปภาพ<input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<small>JPG, PNG หรือ WebP สูงสุด 10 MB ต่อรูป อัปโหลดไฟล์ต้นฉบับ รวมถึงข้อมูลที่ฝังอยู่ในไฟล์</small>
+<p><img id="preview" alt="ตัวอย่างภาพ" hidden></p>
+<label>ชื่อผลงาน<input id="title" required maxlength="160"></label>
+<div class="row"><label>หมวดหมู่<select id="category" required></select></label><label>ปี<input id="year" maxlength="10"></label></div>
+<label>เทคนิค<input id="medium" maxlength="200" placeholder="เช่น ibisPaint"></label>
+<label>คำบรรยาย<textarea id="description" rows="3" maxlength="4000"></textarea></label>
+<label>แท็ก คั่นด้วยจุลภาค<input id="tags" maxlength="500"></label>
+<label><input type="checkbox" id="featured"> แสดงเป็นภาพเด่น</label>
+<button class="primary" type="submit" id="save">เผยแพร่รูป</button> <button type="button" id="cancel">ล้างแบบฟอร์ม</button>
+</form>
+<aside><h2 id="count"></h2><div id="list"></div><p><a href="./recover.html" target="_blank" rel="noopener">กู้รูปที่เคยบันทึกในเว็บเดิม ↗</a></p></aside>
+</div></div></main>
+<script src="owner.js" defer></script></body></html>

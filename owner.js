@@ -1,0 +1,188 @@
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const repo = '/repos/Adjima-Kirsche/zherryace-ace';
+  let token = '', snapshot, editing = null, busy = false, previewUrl, timer;
+  const managed = /^images\/works\/[0-9a-f-]{36}\.(jpg|png|webp)$/;
+  const fields = ['title','category','year','medium','description'];
+  function message(text, error=false) {
+    $('status').textContent = text;
+    $('status').className = error ? 'error' : '';
+  }
+  function lock() {
+    clearTimeout(timer);
+    token = ''; snapshot = null; $('key').value = '';
+    thumbnails.forEach(url=>URL.revokeObjectURL(url)); thumbnails.clear();
+    $('studio').hidden = $('logout').hidden = true;
+    $('login').hidden = false;
+    $('list').replaceChildren();
+    reset();
+  }
+  function touch() {
+    clearTimeout(timer);
+    if (token) timer = setTimeout(() => {
+      if (busy) return touch();
+      token = ''; $('key').value = ''; $('studio').hidden = $('logout').hidden = true;
+      $('login').hidden = false;
+      message('เซสชันหมดเวลา กรุณาเข้าใหม่ก่อนบันทึก',true);
+    }, 30*60*1000);
+  }
+  async function api(path, method='GET', body) {
+    if (!token) throw Error('กรุณาเข้า Studio อีกครั้ง');
+    const response = await fetch('https://api.github.com'+path, {
+      method, cache:'no-store', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer',
+      headers:{Authorization:'Bearer '+token, Accept:'application/vnd.github+json',
+        ...(body ? {'Content-Type':'application/json'} : {})},
+      body:body ? JSON.stringify(body) : undefined
+    });
+    if (!response.ok) {
+      const errors = {401:'Token ไม่ถูกต้องหรือหมดอายุ',403:'ตรวจสิทธิ์ Contents ของ Token และข้อจำกัด GitHub',404:'ตรวจว่าเลือกคลัง zherryace-ace ไว้ใน Token',409:'มีการแก้ไขซ้อนกัน กรุณาโหลดหน้าใหม่',422:'GitHub ไม่รับการเปลี่ยนแปลง กรุณาตรวจเวอร์ชันล่าสุดก่อนลองใหม่'};
+      throw Error(errors[response.status] || 'GitHub ตอบกลับ '+response.status);
+    }
+    return response.json();
+  }
+  async function load() {
+    const me = await api('/user');
+    if (me.login.toLowerCase() !== 'adjima-kirsche') throw Error('บัญชีนี้ไม่มีสิทธิ์จัดการ');
+    const repository = await api(repo);
+    if (repository.owner.id !== me.id || !repository.permissions?.push) throw Error('ต้องใช้บัญชีเจ้าของที่มีสิทธิ์เขียน');
+    const head = (await api(repo+'/git/ref/heads/main')).object.sha;
+    const [commit,file] = await Promise.all([api(repo+'/git/commits/'+head),api(repo+'/contents/data.js?ref='+head)]);
+    const blob = file.content ? file : await api(repo+'/git/blobs/'+file.sha);
+    const src = new TextDecoder().decode(Uint8Array.from(atob(blob.content),c=>c.charCodeAt(0)));
+    const marker = 'window.DEFAULT_PORTFOLIO_DATA = ';
+    if (!src.includes(marker)) throw Error('รูปแบบ data.js เปลี่ยนไป หยุดเพื่อป้องกันข้อมูลเดิม');
+    const data = JSON.parse(src.slice(src.indexOf(marker)+marker.length).trim().replace(/;$/,''));
+    if (!data.profile || !Array.isArray(data.works) || !Array.isArray(data.categories)) throw Error('ข้อมูลเว็บไม่ครบ');
+    return {head,tree:commit.tree.sha,data,prefix:src.slice(0,src.indexOf(marker))+marker};
+  }
+  async function publish(next,original,file) {
+    const old = snapshot;
+    if ((await api(repo+'/git/ref/heads/main')).object.sha !== old.head)
+      throw Error('มีการอัปเดตจากที่อื่น กรุณาโหลดหน้าใหม่ก่อนแก้ไข เพื่อไม่ให้เขียนทับงานอื่น');
+    const entries = [];
+    const entry = (path,values) => entries.push({path,mode:'100644',type:'blob',...values});
+    if (file) {
+      const encoded = await new Promise((resolve,reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = () => reject(Error('อ่านรูปไม่ได้'));
+        reader.readAsDataURL(file);
+      });
+      const blob = await api(repo+'/git/blobs','POST',{encoding:'base64',content:encoded});
+      entry(next.image,{sha:blob.sha});
+    }
+    let works = old.data.works.filter(w => w.id !== original?.id);
+    if (next) {
+      if (next.featured) works = works.map(w=>({...w,featured:false}));
+      works.splice(original ? old.data.works.indexOf(original) : 0,0,next);
+    }
+    if (original && managed.test(original.image) && old.data.profile.avatar !== original.image && !works.some(w=>w.image===original.image))
+      entry(original.image,{sha:null});
+    const data = {...old.data,works};
+    entry('data.js',{content:old.prefix+JSON.stringify(data,null,2)+';\n'});
+    const tree = await api(repo+'/git/trees','POST',{base_tree:old.tree,tree:entries});
+    if(tree.sha===old.tree) return message('ข้อมูลยังเหมือนเดิม');
+    const commit = await api(repo+'/git/commits','POST',{tree:tree.sha,parents:[old.head],message:!next?'Remove artwork':original?'Update artwork':'Publish artwork'});
+    const ref = await api(repo+'/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});
+    if (ref.object.sha !== commit.sha) throw Error('ตรวจสอบผลการบันทึกใน GitHub ก่อนลองอีกครั้ง');
+    snapshot = {...old,head:commit.sha,tree:tree.sha,data};
+    reset(); render();
+    message('บันทึกใน GitHub แล้ว ✓ รอ GitHub Pages เผยแพร่สักครู่ แล้วรีเฟรชหน้าพอร์ต');
+  }
+  async function run(action) {
+    if (busy) return;
+    busy=true; $('layout').inert=true; $('logout').disabled=$('unlock').disabled=true;
+    message('กำลังติดต่อ GitHub…');
+    try { await action() }
+    catch(e) {message(e instanceof TypeError ? 'ติดต่อ GitHub ไม่สำเร็จ ตรวจสอบรายการใน GitHub ก่อนลองซ้ำ' : e.message,true)}
+    finally { busy=false; $('layout').inert=false; $('logout').disabled=$('unlock').disabled=false;touch() }
+  }
+  function preview(src) {
+    if(previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl=null;
+    $('preview').hidden=!src;
+    if(src) $('preview').src=src;
+    else $('preview').removeAttribute('src');
+  }
+  function reset() {
+    editing=null; $('editor').reset(); $('year').value=String(new Date().getFullYear());
+    $('heading').textContent='เพิ่มผลงาน'; $('save').textContent='เผยแพร่รูป';
+    preview('');
+  }
+  const thumbnails = new Map();
+  function source(w) {return thumbnails.get(w.image) || w.image}
+  function render() {
+    const works=snapshot.data.works;
+    $('count').textContent='ผลงาน ('+works.length+')';
+    $('list').replaceChildren();
+    for(const w of works){
+      const row=document.createElement('article'), img=document.createElement('img'), info=document.createElement('div');
+      img.src=source(w);img.alt=w.title;img.loading='lazy';
+      info.textContent=(w.featured?'★ ':'')+w.title;
+      info.append(document.createElement('br'));
+      const edit=document.createElement('button'), del=document.createElement('button');
+      edit.textContent='แก้ไข';del.textContent='ลบ';del.className='danger';
+      edit.onclick=()=>{
+        reset();editing=w;
+        fields.forEach(id=>$(id).value=w[id]||'');
+        $('featured').checked=!!w.featured;$('tags').value=(w.tags||[]).join(', ');
+        $('heading').textContent='แก้ไขผลงาน';$('save').textContent='บันทึกการแก้ไข';
+        preview(source(w));$('heading').scrollIntoView({block:'center'});
+      };
+      del.onclick=()=>{if(confirm('ลบ “'+w.title+'” จากเว็บสาธารณะหรือไม่?'))run(()=>publish(null,w,null))};
+      info.append(edit,del);row.append(img,info);$('list').append(row);
+    }
+  }
+  $('unlock').onclick=()=>run(async()=>{
+    const key=$('key').value.trim();$('key').value='';
+    if(self!==top || location.origin!=='https://adjima-kirsche.github.io') throw Error('เปิดจากเว็บพอร์ตจริงในแท็บใหม่เท่านั้น');
+    if(!key.startsWith('github_pat_')) throw Error('กรุณาใช้ Fine-grained token ของ GitHub');
+    token=key;
+    try{
+      const latest=await load();
+      const resume=snapshot && latest.head===snapshot.head;
+      snapshot=latest;
+      if(!resume) {
+        $('category').replaceChildren(...snapshot.data.categories.filter(c=>c.id!=='all').map(c=>new Option(c.label,c.id)));
+        reset();
+      }
+      render();$('login').hidden=true;$('logout').hidden=$('studio').hidden=false;
+      message('ยืนยันบัญชีเจ้าของแล้ว');
+    }catch(e){token='';throw e}
+  });
+  $('key').onkeydown=e=>{if(e.key==='Enter')$('unlock').click()};
+  $('logout').onclick=()=>{lock();message('ออกจากระบบแล้ว')};
+  window.addEventListener('pagehide',lock);
+  $('cancel').onclick=reset;
+  $('file').onchange=()=>{
+    const f=$('file').files[0];
+    preview(editing?source(editing):'');
+    if(!f)return;
+    if(!['image/png','image/jpeg','image/webp'].includes(f.type)||!f.size||f.size>10*1024*1024){
+      $('file').value='';message('เลือกรูป JPG, PNG หรือ WebP ขนาดไม่เกิน 10 MB',true);return;
+    }
+    previewUrl=URL.createObjectURL(f);$('preview').src=previewUrl;$('preview').hidden=false;
+    if(!$('title').value)$('title').value=f.name.replace(/\.[^.]+$/,'').slice(0,160);
+  };
+  $('editor').onsubmit=e=>{
+    e.preventDefault();
+    run(async()=>{
+      const f=$('file').files[0];
+      if(!f&&!editing) throw Error('เลือกรูปที่จะเผยแพร่ก่อน');
+      const next=editing?{...editing}:{id:crypto.randomUUID()};
+      fields.forEach(id=>next[id]=$(id).value.trim());
+      if(!next.title)throw Error('ใส่ชื่อผลงานก่อน');
+      next.tags=$('tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+      next.featured=$('featured').checked;
+      if(f){
+        try {await $('preview').decode()} catch {throw Error('เปิดไฟล์ภาพไม่ได้ กรุณาเลือกรูปใหม่')}
+        const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[f.type];
+        next.image='images/works/'+crypto.randomUUID()+'.'+ext;
+      }
+      if(!confirm('เผยแพร่ “'+next.title+'” ลง GitHub และเว็บไซต์สาธารณะหรือไม่?')){message('ยังไม่ได้เผยแพร่');return}
+      if(f)thumbnails.set(next.image,URL.createObjectURL(f));
+      await publish(next,editing,f);
+    });
+  };
+})();
