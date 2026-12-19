@@ -119,6 +119,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "8c573b80-3309-49bd-8660-481e961ff1e2",
+      "title": "The mischievous red orb",
+      "category": "digital-artist",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/ee379b0e-8373-49fe-a7dd-152fb968809e.png"
+    },
+    {
       "id": "7d00895b-f0bc-4673-b78f-f034360e13bb",
       "title": "MEGA CHARIZARD X",
       "category": "digital-artist",
