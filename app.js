@@ -27,7 +27,7 @@
   };
 
   // ---------- App State ----------
-  let data = clone(window.DEFAULT_PORTFOLIO_DATA);
+  let data;
   let activeCategory = "all";
   let searchQuery = "";
   let filteredWorks = [];
@@ -244,7 +244,7 @@
         (w, idx) => `
         <article class="work-card" data-idx="${idx}" tabindex="0" role="button" aria-label="View ${escapeHtml(w.title)}">
           <div class="work-card-media">
-            <img src="${escapeHtml(safeImgSrc(w.image))}" alt="${escapeHtml(w.title)}" loading="lazy" />
+            <img src="${escapeHtml(safeImgSrc(w.image))}" alt="${escapeHtml(w.title)}" loading="${idx === 0 ? "eager" : "lazy"}" />
             ${w.featured ? '<span class="featured-dot">FEATURED</span>' : ""}
           </div>
           <div class="work-card-body">
@@ -371,6 +371,55 @@
 
   }
 
-  bindEvents();
-  renderAll();
+  // Fetch a fresh portfolio when the visitor opens or returns to the gallery.
+  let loading = false;
+  async function refreshGallery() {
+    if (loading) return;
+    loading = true;
+    try {
+      const response = await fetch('data.js?v=' + Date.now(), {cache: 'no-store'});
+      if (!response.ok) throw Error('Portfolio unavailable');
+      const source = await response.text();
+      const marker = 'window.DEFAULT_PORTFOLIO_DATA = ';
+      if (!source.includes(marker)) throw Error('Missing portfolio');
+      const next = JSON.parse(source.slice(source.indexOf(marker) + marker.length).trim().replace(/;$/, ''));
+      if (!Array.isArray(next.works) || !next.profile) throw Error('Invalid portfolio');
+      if (JSON.stringify(next) === JSON.stringify(data)) return;
+      if (!data) bindEvents();
+      else closeLightbox();
+      data = next;
+      renderAll();
+    } catch {
+      if (!data) {
+        const fallback = document.createElement('script');
+        fallback.src = 'data.js';
+        fallback.onload = () => {
+          if (data || !window.DEFAULT_PORTFOLIO_DATA) return;
+          data = clone(window.DEFAULT_PORTFOLIO_DATA);
+          bindEvents();
+          renderAll();
+        };
+        fallback.onerror = () => showToast('โหลดผลงานไม่ได้ กรุณารีเฟรชหน้าเว็บ');
+        document.head.appendChild(fallback);
+      }
+    } finally {
+      loading = false;
+    }
+  }
+
+  document.addEventListener('error', event => {
+    const image = event.target;
+    if (image.tagName !== 'IMG') return;
+    const path = image.getAttribute('src') || '';
+    if (/^images\/works\/[a-z0-9-]+\.(jpg|png|webp)$/i.test(path)) {
+      image.src = 'https://raw.githubusercontent.com/Adjima-Kirsche/zherryace-ace/main/' + path;
+    }
+  }, true);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshGallery();
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) refreshGallery();
+  });
+  refreshGallery();
 })();
