@@ -129,6 +129,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "5df287b7-69ae-4e43-b603-a3ac5c690118",
+      "title": "Gyro the concouror",
+      "category": "drawing",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/9990432d-7c78-49d8-9242-72a5d77f2200.jpg"
+    },
+    {
       "id": "97b472f6-ebdb-44c2-822b-86660cd32314",
       "title": "Bokuto-san",
       "category": "drawing",
