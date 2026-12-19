@@ -22,11 +22,6 @@ window.DEFAULT_PORTFOLIO_DATA = {
         "description": "Hand-drawn EE/2B graphite construction, angular drapery, and directional cross-hatching."
       },
       {
-        "name": "Macmor Lighting",
-        "subtitle": "แสงสีแมคมัว",
-        "description": "Painterly contrast, warm-vs-cool atmospheric lighting, and crisp silhouette separation."
-      },
-      {
         "name": "Bold Flat Color",
         "subtitle": "สีแบนจัดจ้าน",
         "description": "Saturated flat colors with strong complementary contrast, like red and blue on green. No gradients, just clear shapes that pop on the feed."
