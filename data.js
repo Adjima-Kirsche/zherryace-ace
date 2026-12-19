@@ -148,7 +148,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     {
       "id": "8c677466-4f58-40c8-800b-b29b9f8d3b28",
       "title": "My pal",
-      "category": "doodle-art",
+      "category": "drawing",
       "year": "2026",
       "medium": "",
       "description": "",
