@@ -117,5 +117,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
       "folder": "images/teaching-kids/"
     }
   ],
-  "works": []
+  "works": [
+    {
+      "id": "0d804e90-748d-4617-8ba4-9997e9c6f1c3",
+      "title": "Diosour",
+      "category": "digital-artist",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/21ac9317-c018-427b-92c8-0979b80ade7e.jpg"
+    }
+  ]
 };
