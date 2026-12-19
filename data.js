@@ -119,6 +119,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "4d13cbbc-baa9-4094-a0c9-8d9ed74fce3d",
+      "title": "Rowlet Family",
+      "category": "digital-artist",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/50442158-0543-4d08-9aa2-059cc55491d5.jpg"
+    },
+    {
       "id": "89a3a354-0ffb-44d6-b2a6-6c091e753028",
       "title": "Let's rock",
       "category": "digital-artist",
