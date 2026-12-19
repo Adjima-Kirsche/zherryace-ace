@@ -119,6 +119,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "89a3a354-0ffb-44d6-b2a6-6c091e753028",
+      "title": "Let's rock",
+      "category": "digital-artist",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/4f19eae0-3fb1-40c1-b49d-3f02fd4b4962.jpg"
+    },
+    {
       "id": "d3fe7a94-b886-4369-8f6d-c147056593c8",
       "title": "Diosour Brando",
       "category": "digital-artist",
