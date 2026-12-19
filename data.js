@@ -129,6 +129,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "789a6b7e-c871-4d3d-a9f6-0508e2f12930",
+      "title": "Ogerpon",
+      "category": "doodle-art",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/c7734b25-cd72-4bec-9f2a-eedf58f13a4d.jpg"
+    },
+    {
       "id": "8c677466-4f58-40c8-800b-b29b9f8d3b28",
       "title": "My pal",
       "category": "doodle-art",
