@@ -25,6 +25,21 @@ window.DEFAULT_PORTFOLIO_DATA = {
         "name": "Macmor Lighting",
         "subtitle": "แสงสีแมคมัว",
         "description": "Painterly contrast, warm-vs-cool atmospheric lighting, and crisp silhouette separation."
+      },
+      {
+        "name": "Bold Flat Color",
+        "subtitle": "สีแบนจัดจ้าน",
+        "description": "Saturated flat colors with strong complementary contrast, like red and blue on green. No gradients, just clear shapes that pop on the feed."
+      },
+      {
+        "name": "Heavy Outline Linework",
+        "subtitle": "เส้นขอบดำหนา",
+        "description": "Thick black outlines and graphic shapes, inspired by Raúl Urias."
+      },
+      {
+        "name": "Characters with a Story",
+        "subtitle": "ตัวละครมีเรื่องเล่า",
+        "description": "Expressive faces and small narrative moments, often framed with Japanese motifs like ropes, flowers and clouds."
       }
     ],
     "socials": {
