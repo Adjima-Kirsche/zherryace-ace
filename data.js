@@ -35,6 +35,11 @@ window.DEFAULT_PORTFOLIO_DATA = {
         "name": "Characters with a Story",
         "subtitle": "ตัวละครมีเรื่องเล่า",
         "description": "Expressive faces and small narrative moments, often framed with Japanese motifs like ropes, flowers and clouds."
+      },
+      {
+        "name": "Print-inspired Texture",
+        "subtitle": "พื้นผิวแบบงานพิมพ์",
+        "description": "Grain, halftone dots, and subtle ink-like textures bring a tactile, handcrafted quality to digital illustration."
       }
     ],
     "socials": {
