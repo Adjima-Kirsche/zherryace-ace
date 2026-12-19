@@ -10,7 +10,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     "role": "Digital Artist & Traditional Sketch Illustrator",
     "availability": "Open for Commissions",
     "location": "Thailand",
-    "avatar": "images/avatar.svg",
+    "avatar": "images/profile/665731b6-1af2-4fe9-8a9e-bc18db5c629d.png",
     "tagline": "Blending hand-drawn graphite structure with bold digital storytelling.",
     "bio": "I'm a visual artist exploring the bridge between expressive traditional pencil linework and atmospheric digital illustration. From anatomy studies and directional hatching to comic storyboards, spontaneous doodles, and art workshops for young creators, every piece starts with strong structure and clear visual storytelling.",
     "bioSecondary": "พอร์ตโฟลิโอรวบรวมงานวาดมือ ลายเส้นสเก็ต งานดิจิทัลอาร์ต มังงะ ดูเดิล และกิจกรรมสอนศิลปะ",
