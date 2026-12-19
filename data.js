@@ -119,6 +119,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "b4b0ffb7-02a8-4b02-8d1a-1a0db3f43ca2",
+      "title": "Doffy",
+      "category": "digital-artist",
+      "year": "2022",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/6e6f7262-01eb-44c5-8b4a-50856b189aed.jpg"
+    },
+    {
       "id": "8c573b80-3309-49bd-8660-481e961ff1e2",
       "title": "The mischievous red orb",
       "category": "digital-artist",
