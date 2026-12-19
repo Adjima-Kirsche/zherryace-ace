@@ -159,6 +159,12 @@
   }
 
   function renderFilterTabs() {
+    const description = $("categoryDescription");
+    const selected = (data.categories || []).find(c => c.id === activeCategory);
+    if (description) {
+      description.textContent = selected?.description || "";
+      description.hidden = !description.textContent;
+    }
     const counts = { all: (data.works || []).length };
     (data.works || []).forEach((w) => {
       counts[w.category] = (counts[w.category] || 0) + 1;

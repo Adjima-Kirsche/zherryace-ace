@@ -113,8 +113,9 @@ window.DEFAULT_PORTFOLIO_DATA = {
     },
     {
       "id": "drawing",
-      "label": "Drawing",
-      "folder": "images/drawing/"
+      "label": "Sketchbook",
+      "folder": "images/drawing/",
+      "description": "Casual sketches, anatomy studies, and spontaneous drawings. A space to explore, experiment, and enjoy the process of drawing."
     },
     {
       "id": "doodle-art",
