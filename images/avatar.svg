@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="zherryace avatar">
+  <rect width="400" height="400" fill="#141414"/>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#262626" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="400" fill="url(#grid)"/>
+  <circle cx="200" cy="186" r="118" fill="none" stroke="#D92B2B" stroke-width="2.5"/>
+  <circle cx="200" cy="186" r="102" fill="#1C1C1C" stroke="#333333" stroke-width="1"/>
+  <!-- Stylized minimal cherry / nib emblem -->
+  <path d="M200 112 C180 150, 160 185, 160 220 C160 242, 178 260, 200 260 C222 260, 240 242, 240 220 C240 185, 220 150, 200 112 Z" fill="none" stroke="#F7F7F5" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="200" y1="112" x2="200" y2="208" stroke="#D92B2B" stroke-width="2.5"/>
+  <circle cx="200" cy="212" r="9" fill="#D92B2B"/>
+  <!-- Cross-hatching accent lines -->
+  <line x1="112" y1="292" x2="288" y2="292" stroke="#D92B2B" stroke-width="2"/>
+  <text x="200" y="330" text-anchor="middle" fill="#F7F7F5" font-family="monospace" font-size="22" font-weight="700" letter-spacing="4">ZHERRYACE</text>
+  <text x="200" y="355" text-anchor="middle" fill="#8C8C87" font-family="monospace" font-size="12" letter-spacing="3">PORTFOLIO / 2026</text>
+</svg>
