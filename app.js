@@ -1,17 +1,6 @@
-/**
- * zherryace Art Portfolio — Client-Side Engine
- * Supports GitHub Pages static deployment (via data.js) +
- * browser-local editing and image storage (via IndexedDB).
- */
+// Public gallery. Only committed data is shown.
 (() => {
   "use strict";
-
-  const DB_NAME = "zherryace_portfolio_db";
-  const DB_VERSION = 1;
-  const STORE_NAME = "state";
-  const STATE_KEY = "portfolio_override";
-  const LS_FALLBACK_KEY = "zherryace_portfolio_override_v1";
-
   const clone = (obj) => JSON.parse(JSON.stringify(obj));
 
   const escapeHtml = (str) =>
@@ -37,91 +26,12 @@
     return "images/avatar.svg";
   };
 
-  // ---------- IndexedDB Wrapper ----------
-  function openDB() {
-    return new Promise((resolve, reject) => {
-      if (!("indexedDB" in window)) {
-        reject(new Error("IndexedDB unavailable"));
-        return;
-      }
-      const req = indexedDB.open(DB_NAME, DB_VERSION);
-      req.onupgradeneeded = (e) => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains(STORE_NAME)) {
-          db.createObjectStore(STORE_NAME);
-        }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  async function idbGet(key) {
-    try {
-      const db = await openDB();
-      return await new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, "readonly");
-        const req = tx.objectStore(STORE_NAME).get(key);
-        req.onsuccess = () => resolve(req.result ?? null);
-        req.onerror = () => reject(req.error);
-      });
-    } catch {
-      try {
-        const raw = localStorage.getItem(LS_FALLBACK_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch {
-        return null;
-      }
-    }
-  }
-
-  async function idbSet(key, value) {
-    try {
-      const db = await openDB();
-      await new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, "readwrite");
-        const req = tx.objectStore(STORE_NAME).put(value, key);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
-      });
-      return true;
-    } catch {
-      try {
-        localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify(value));
-        return true;
-      } catch {
-        return false;
-      }
-    }
-  }
-
-  async function idbDelete(key) {
-    try {
-      const db = await openDB();
-      await new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, "readwrite");
-        const req = tx.objectStore(STORE_NAME).delete(key);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
-      });
-    } catch {
-      // ignore
-    }
-    try {
-      localStorage.removeItem(LS_FALLBACK_KEY);
-    } catch {
-      // ignore
-    }
-  }
-
   // ---------- App State ----------
   let data = clone(window.DEFAULT_PORTFOLIO_DATA);
-  let hasLocalOverride = false;
   let activeCategory = "all";
   let searchQuery = "";
   let filteredWorks = [];
   let currentLightboxIdx = -1;
-  let pendingUploadedDataUrl = "";
 
   // ---------- DOM Shortcuts ----------
   const $ = (id) => document.getElementById(id);
@@ -192,11 +102,6 @@
       )
       .join("");
 
-    // Storage indicator
-    $("storageIndicator").textContent = hasLocalOverride
-      ? "Source: Local Browser Edits (IndexedDB)"
-      : "Source: data.js";
-
     renderSocials();
   }
 
@@ -211,7 +116,7 @@
 
     if (!items.length) {
       $("socialLinksList").innerHTML =
-        `<p class="mono-meta">Add your links via Edit Studio &rarr; Profile.</p>`;
+        `<p class="mono-meta"></p>`;
       return;
     }
 
@@ -323,6 +228,9 @@
     filteredWorks = getFilteredWorks();
     const grid = $("worksGrid");
     const empty = $("worksEmpty");
+    const noWorks = !data.works.length;
+    empty.querySelector("p").textContent = noWorks ? "New artwork coming soon." : "No artworks match this filter yet.";
+    $("clearFiltersBtn").classList.toggle("hidden", noWorks);
 
     if (!filteredWorks.length) {
       grid.innerHTML = "";
@@ -370,7 +278,6 @@
     renderSpotlight();
     renderFilterTabs();
     renderWorks();
-    renderStudioWorksList();
   }
 
   // ---------- Lightbox ----------
@@ -391,12 +298,6 @@
       .map((t) => `<span class="skill-tag">${escapeHtml(t)}</span>`)
       .join("");
 
-    $("lightboxEditBtn").onclick = () => {
-      closeLightbox();
-      openStudio("worksTab");
-      loadWorkIntoForm(w.id);
-    };
-
     $("lightbox").classList.remove("hidden");
     document.body.style.overflow = "hidden";
   }
@@ -411,193 +312,7 @@
     openLightbox(currentLightboxIdx + delta);
   }
 
-  // ---------- Studio Editor ----------
-  function openStudio(tabId = "worksTab") {
-    fillProfileForm();
-    renderStudioWorksList();
-    switchDrawerTab(tabId);
-    $("studioDrawer").classList.remove("hidden");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeStudio() {
-    $("studioDrawer").classList.add("hidden");
-    document.body.style.overflow = "";
-  }
-
-  function switchDrawerTab(tabId) {
-    document.querySelectorAll(".drawer-tab").forEach((b) => {
-      b.classList.toggle("active", b.dataset.tab === tabId);
-    });
-    document.querySelectorAll(".tab-pane").forEach((pane) => {
-      pane.classList.toggle("active", pane.id === tabId);
-    });
-  }
-
-  async function persistState(message) {
-    hasLocalOverride = true;
-    const ok = await idbSet(STATE_KEY, data);
-    renderAll();
-    if (ok) {
-      showToast(message || "Saved locally in IndexedDB");
-    } else {
-      showToast("Storage full — export backup & place images in images/");
-    }
-  }
-
-  function fillProfileForm() {
-    const p = data.profile;
-    const s = p.socials || {};
-    $("profBrandName").value = p.brandName || "";
-    $("profDisplayName").value = p.displayName || "";
-    $("profRole").value = p.role || "";
-    $("profAvailability").value = p.availability || "";
-    $("profLocation").value = p.location || "";
-    $("profYears").value = p.yearsActive || "";
-    $("profAvatar").value = p.avatar && !p.avatar.startsWith("data:") ? p.avatar : "";
-    $("profTagline").value = p.tagline || "";
-    $("profBio").value = p.bio || "";
-    $("profBioSecondary").value = p.bioSecondary || "";
-    $("socTumblr").value = s.tumblr || "";
-    $("socGithub").value = s.github || "";
-    $("socEmail").value = s.email || "";
-    $("socInstagram").value = s.instagram || "";
-    $("socTwitter").value = s.twitter || "";
-  }
-
-  function renderStudioWorksList() {
-    const works = data.works || [];
-    $("studioWorkCount").textContent = works.length;
-    $("studioWorksList").innerHTML = works
-      .map(
-        (w) => `
-        <div class="studio-work-row">
-          <img src="${escapeHtml(safeImgSrc(w.image))}" alt="${escapeHtml(w.title)}" />
-          <div>
-            <strong>${escapeHtml(w.title)}</strong>
-            <small>${escapeHtml(categoryLabel(w.category))} · ${escapeHtml(w.year || "")}</small>
-          </div>
-          <div class="row-btns">
-            <button type="button" data-edit="${escapeHtml(w.id)}">Edit</button>
-            <button type="button" class="del" data-del="${escapeHtml(w.id)}">Del</button>
-          </div>
-        </div>
-      `
-      )
-      .join("");
-
-    $("studioWorksList")
-      .querySelectorAll("[data-edit]")
-      .forEach((btn) => btn.addEventListener("click", () => loadWorkIntoForm(btn.dataset.edit)));
-
-    $("studioWorksList")
-      .querySelectorAll("[data-del]")
-      .forEach((btn) =>
-        btn.addEventListener("click", async () => {
-          const target = data.works.find((w) => w.id === btn.dataset.del);
-          if (!target || !confirm(`Delete "${target.title}"?`)) return;
-          data.works = data.works.filter((w) => w.id !== target.id);
-          await persistState("Artwork removed");
-        })
-      );
-  }
-
-  function resetWorkForm() {
-    $("workForm").reset();
-    $("workIdInput").value = "";
-    $("workYearInput").value = String(new Date().getFullYear());
-    $("workFormHeading").textContent = "Add New Artwork";
-    $("saveWorkBtn").textContent = "Save Artwork";
-    $("cancelEditWorkBtn").classList.add("hidden");
-    pendingUploadedDataUrl = "";
-    $("workImagePreviewWrap").classList.add("hidden");
-  }
-
-  function loadWorkIntoForm(id) {
-    const w = (data.works || []).find((item) => item.id === id);
-    if (!w) return;
-    $("workIdInput").value = w.id;
-    $("workTitleInput").value = w.title || "";
-    $("workCategoryInput").value = w.category || "digital-artist";
-    $("workYearInput").value = w.year || "";
-    $("workMediumInput").value = w.medium || "";
-    $("workDescInput").value = w.description || "";
-    $("workTagsInput").value = (w.tags || []).join(", ");
-    $("workFeaturedInput").checked = Boolean(w.featured);
-
-    if (w.image && w.image.startsWith("data:")) {
-      pendingUploadedDataUrl = w.image;
-      $("workImagePathInput").value = "";
-      $("workImagePreview").src = w.image;
-      $("workImagePreviewWrap").classList.remove("hidden");
-    } else {
-      pendingUploadedDataUrl = "";
-      $("workImagePathInput").value = w.image || "";
-      $("workImagePreviewWrap").classList.add("hidden");
-    }
-
-    $("workFormHeading").textContent = `Edit: ${w.title}`;
-    $("saveWorkBtn").textContent = "Update Artwork";
-    $("cancelEditWorkBtn").classList.remove("hidden");
-    $("worksTab").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  function readFileAsDataUrl(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = () => reject(reader.error);
-      reader.readAsDataURL(file);
-    });
-  }
-
-  // ---------- Exports & Backup ----------
-  function buildExportObject(includeDataUrls) {
-    const out = clone(data);
-    if (!includeDataUrls) {
-      let strippedCount = 0;
-      if (out.profile.avatar && out.profile.avatar.startsWith("data:")) {
-        out.profile.avatar = "images/avatar.svg";
-        strippedCount++;
-      }
-      out.works = out.works.map((w) => {
-        if (w.image && w.image.startsWith("data:")) {
-          strippedCount++;
-          return {
-            ...w,
-            image: `images/${w.category}/your-file-name.jpg`
-          };
-        }
-        return w;
-      });
-      if (strippedCount > 0) {
-        showToast(`Replaced ${strippedCount} local upload(s) with folder path hints`);
-      }
-    }
-    return out;
-  }
-
-  function downloadFile(filename, content, mime) {
-    const blob = new Blob([content], { type: mime });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-  }
-
-  // ---------- Event Binding ----------
   function bindEvents() {
-    $("openStudioBtn").addEventListener("click", () => openStudio("worksTab"));
-    $("toggleAddFromGallery").addEventListener("click", () => {
-      resetWorkForm();
-      openStudio("worksTab");
-    });
-
-    document.querySelectorAll("[data-close-studio]").forEach((el) => el.addEventListener("click", closeStudio));
     document.querySelectorAll("[data-close-lightbox]").forEach((el) => el.addEventListener("click", closeLightbox));
 
     $("lightboxPrev").addEventListener("click", () => stepLightbox(-1));
@@ -606,7 +321,6 @@
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeLightbox();
-        closeStudio();
       } else if (e.key === "ArrowLeft") {
         stepLightbox(-1);
       } else if (e.key === "ArrowRight") {
@@ -655,180 +369,8 @@
       }
     });
 
-    // Studio tabs
-    document.querySelectorAll(".drawer-tab").forEach((btn) => {
-      btn.addEventListener("click", () => switchDrawerTab(btn.dataset.tab));
-    });
-
-    // Image file upload for artwork
-    $("workImageFileInput").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        pendingUploadedDataUrl = await readFileAsDataUrl(file);
-        $("workImagePreview").src = pendingUploadedDataUrl;
-        $("workImagePreviewWrap").classList.remove("hidden");
-        if (!$("workImagePathInput").value.trim()) {
-          showToast("Image loaded for local IndexedDB preview");
-        }
-      } catch {
-        showToast("Could not read image file");
-      }
-    });
-
-    $("clearUploadedImgBtn").addEventListener("click", () => {
-      pendingUploadedDataUrl = "";
-      $("workImageFileInput").value = "";
-      $("workImagePreviewWrap").classList.add("hidden");
-    });
-
-    $("cancelEditWorkBtn").addEventListener("click", resetWorkForm);
-
-    // Save artwork form
-    $("workForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const existingId = $("workIdInput").value.trim();
-      const category = $("workCategoryInput").value;
-      const typedPath = $("workImagePathInput").value.trim();
-      const imageVal =
-        pendingUploadedDataUrl ||
-        typedPath ||
-        `images/${category}/sample-01.svg`;
-
-      const entry = {
-        id: existingId || `work-${Date.now()}`,
-        title: $("workTitleInput").value.trim(),
-        category,
-        year: $("workYearInput").value.trim() || String(new Date().getFullYear()),
-        medium: $("workMediumInput").value.trim(),
-        image: imageVal,
-        description: $("workDescInput").value.trim(),
-        tags: $("workTagsInput")
-          .value.split(",")
-          .map((t) => t.trim())
-          .filter(Boolean),
-        featured: $("workFeaturedInput").checked
-      };
-
-      if (existingId) {
-        const idx = data.works.findIndex((w) => w.id === existingId);
-        if (idx >= 0) data.works[idx] = entry;
-      } else {
-        data.works.unshift(entry);
-      }
-
-      resetWorkForm();
-      await persistState(existingId ? "Artwork updated locally" : "Artwork added locally");
-    });
-
-    // Profile avatar file upload
-    $("profAvatarFile").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        data.profile.avatar = await readFileAsDataUrl(file);
-        await persistState("Avatar updated locally");
-      } catch {
-        showToast("Could not read avatar file");
-      }
-    });
-
-    // Profile form save
-    $("profileForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const avatarPath = $("profAvatar").value.trim();
-      data.profile = {
-        ...data.profile,
-        brandName: $("profBrandName").value.trim() || "zherryace",
-        displayName: $("profDisplayName").value.trim() || "zherryace",
-        role: $("profRole").value.trim(),
-        availability: $("profAvailability").value.trim(),
-        location: $("profLocation").value.trim(),
-        yearsActive: $("profYears").value.trim(),
-        avatar: avatarPath || data.profile.avatar || "images/avatar.svg",
-        tagline: $("profTagline").value.trim(),
-        bio: $("profBio").value.trim(),
-        bioSecondary: $("profBioSecondary").value.trim(),
-        socials: {
-          tumblr: $("socTumblr").value.trim(),
-          github: $("socGithub").value.trim(),
-          email: $("socEmail").value.trim(),
-          instagram: $("socInstagram").value.trim(),
-          twitter: $("socTwitter").value.trim()
-        }
-      };
-      await persistState("Profile saved locally");
-    });
-
-    // Exports & Backup
-    $("exportDataJsBtn").addEventListener("click", () => {
-      const include = $("embedImagesExport").checked;
-      const obj = buildExportObject(include);
-      const jsText =
-        "/**\n" +
-        " * zherryace Art Portfolio — Default Data Configuration\n" +
-        " * Exported from Edit Studio on " +
-        new Date().toISOString().slice(0, 10) +
-        "\n */\n" +
-        "window.DEFAULT_PORTFOLIO_DATA = " +
-        JSON.stringify(obj, null, 2) +
-        ";\n";
-      downloadFile("data.js", jsText, "application/javascript;charset=utf-8");
-      showToast("Downloaded data.js — commit it to your GitHub repo");
-    });
-
-    $("exportJsonBtn").addEventListener("click", () => {
-      const include = $("embedImagesExport").checked;
-      const obj = buildExportObject(include);
-      downloadFile(
-        `zherryace-backup-${new Date().toISOString().slice(0, 10)}.json`,
-        JSON.stringify(obj, null, 2),
-        "application/json;charset=utf-8"
-      );
-      showToast("Backup JSON downloaded");
-    });
-
-    $("importJsonInput").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const text = await file.text();
-        const parsed = JSON.parse(text);
-        if (!parsed.profile || !Array.isArray(parsed.works)) {
-          throw new Error("Invalid backup format");
-        }
-        data = parsed;
-        await persistState("Backup imported!");
-        fillProfileForm();
-      } catch {
-        showToast("Invalid backup JSON file");
-      } finally {
-        e.target.value = "";
-      }
-    });
-
-    $("resetDefaultBtn").addEventListener("click", async () => {
-      if (!confirm("Clear all local browser edits and reload data.js defaults?")) return;
-      await idbDelete(STATE_KEY);
-      data = clone(window.DEFAULT_PORTFOLIO_DATA);
-      hasLocalOverride = false;
-      resetWorkForm();
-      fillProfileForm();
-      renderAll();
-      showToast("Reset to data.js default");
-    });
   }
 
-  // ---------- Init ----------
-  async function init() {
-    const saved = await idbGet(STATE_KEY);
-    if (saved && saved.profile && Array.isArray(saved.works)) {
-      data = saved;
-      hasLocalOverride = true;
-    }
-    bindEvents();
-    renderAll();
-  }
-
-  init();
+  bindEvents();
+  renderAll();
 })();
