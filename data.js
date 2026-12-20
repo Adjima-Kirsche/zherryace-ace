@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "0aabcb65-9b98-48ad-840c-7ad4bc3906df",
+      "title": "Kenma and the light cat",
+      "category": "digital-artist",
+      "year": "2023",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/93a6f7cb-0c3d-4d71-bedd-ce4da3485c9d.jpg"
+    },
+    {
       "id": "075c9539-7129-4fcd-82fa-c919c96ca47b",
       "title": "Haikyu anatomy sketch",
       "category": "digital-artist",
