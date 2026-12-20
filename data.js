@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "61b28e6d-38a6-4d2f-8399-be22fa40ce0a",
+      "title": "Chrollo Lucilfer",
+      "category": "doodle-art",
+      "year": "2023",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/7c844f4d-2b17-41e0-8acb-6797e666132f.jpg"
+    },
+    {
       "id": "72857908-7a49-46b2-b189-022a92a502c5",
       "title": "HAIKYU CHIBI ANATOMY",
       "category": "digital-artist",
