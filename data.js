@@ -135,6 +135,24 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "278bb9da-b3d8-4262-aabc-0ee21fd73e3d",
+      "title": "The Gifth",
+      "category": "manga",
+      "year": "2023",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "pages": [
+        "images/works/cdfbb816-577f-4812-ad50-c75c0c128a8c.jpg",
+        "images/works/08c7020b-34da-4f27-b606-99ff33378917.jpg",
+        "images/works/6d706d14-e4f0-48a5-a160-415acb24e0f9.jpg",
+        "images/works/ef99626f-d097-46c5-9c1f-98ab2d8b3ed1.jpg",
+        "images/works/4e507bd5-f3d5-4c79-9c89-7c87e26f036f.jpg"
+      ],
+      "image": "images/works/cdfbb816-577f-4812-ad50-c75c0c128a8c.jpg"
+    },
+    {
       "id": "94b0c740-4abe-4374-bcc7-43d6f4a25020",
       "title": "Our Lady of sorrrow",
       "category": "drawing",
