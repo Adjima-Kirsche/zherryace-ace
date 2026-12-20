@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "07edcf69-8c3a-4558-a461-df71c95c0e86",
+      "title": "The girl in the Apollo palace",
+      "category": "drawing",
+      "year": "2024",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/80a84eb0-6c32-4876-ad45-d4d17af51a10.jpg"
+    },
+    {
       "id": "d9bbae93-ef67-4d60-a0d7-7c3d4e8b92d1",
       "title": "ELLE",
       "category": "drawing",
