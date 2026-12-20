@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "94b0c740-4abe-4374-bcc7-43d6f4a25020",
+      "title": "Our Lady of sorrrow",
+      "category": "drawing",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/d9855030-3b9a-403c-a03b-4d01ef3eb130.jpg"
+    },
+    {
       "id": "07edcf69-8c3a-4558-a461-df71c95c0e86",
       "title": "The girl in the Apollo palace",
       "category": "drawing",
