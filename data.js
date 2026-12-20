@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "72857908-7a49-46b2-b189-022a92a502c5",
+      "title": "HAIKYU CHIBI ANATOMY",
+      "category": "digital-artist",
+      "year": "2020",
+      "medium": "",
+      "description": "And sketching",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/bcb6f3cd-f18c-4147-9418-32a148987f1f.jpg"
+    },
+    {
       "id": "38920a63-08b0-4866-b5ee-4a479cc67c6f",
       "title": "Giorno clean sketch",
       "category": "digital-artist",
