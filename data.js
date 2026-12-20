@@ -137,7 +137,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     {
       "id": "960286ce-eada-4aa7-95cd-6cf339be8ab8",
       "title": "The last thought of Rengoku",
-      "category": "digital-artist",
+      "category": "manga",
       "year": "2024",
       "medium": "",
       "description": "",
