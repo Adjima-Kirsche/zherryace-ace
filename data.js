@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "c9c96db1-62c8-4e13-9f10-27347ba4b6d2",
+      "title": "Jojo and Danny",
+      "category": "drawing",
+      "year": "2020",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/4b66f00d-bbbd-4ffd-9f7d-e9bab9c6d918.jpg"
+    },
+    {
       "id": "777593fb-371b-48a8-bb5f-cca2e3766b94",
       "title": "Leon Signa suit pkmn DX",
       "category": "drawing",
