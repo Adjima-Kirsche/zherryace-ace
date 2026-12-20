@@ -47,9 +47,9 @@ button{border:0;background:#ededea;padding:9px 15px;border-radius:12px;cursor:po
 <div id="layout">
 <form id="editor">
 <h2 id="heading">เพิ่มผลงาน</h2>
-<label>รูปภาพ<input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label id="singleFileLabel">รูปภาพ<input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label><div id="mangaPanel" hidden><h3>หน้ามังงะ / Manga pages</h3><label>เพิ่มหลายรูปพร้อมกัน<input id="mangaFiles" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><small>เลือกหลายรูปได้ในครั้งเดียว หรือเพิ่มรอบถัดไป จัดลำดับด้วยปุ่มขึ้น/ลง หน้าแรกเป็นปก กดบันทึกครั้งเดียวทั้งเรื่อง</small><div id="mangaPages"></div></div>
 <small>JPG, PNG หรือ WebP สูงสุด 10 MB ต่อรูป อัปโหลดไฟล์ต้นฉบับ รวมถึงข้อมูลที่ฝังอยู่ในไฟล์</small>
-<p><img id="preview" alt="ตัวอย่างภาพ" hidden></p>
+<p id="singlePreview"><img id="preview" alt="ตัวอย่างภาพ" hidden></p>
 <label>ชื่อผลงาน<input id="title" required maxlength="160"></label>
 <div class="row"><label>หมวดหมู่<select id="category" required></select></label><label>ปี<input id="year" maxlength="10"></label></div>
 <label>เทคนิค<input id="medium" maxlength="200" placeholder="เช่น ibisPaint"></label>
@@ -61,4 +61,4 @@ button{border:0;background:#ededea;padding:9px 15px;border-radius:12px;cursor:po
 </form>
 <aside><h2 id="count"></h2><div id="list"></div><p><a href="./recover.html" target="_blank" rel="noopener">กู้รูปที่เคยบันทึกในเว็บเดิม ↗</a></p></aside>
 </div></div></main>
-<script src="owner.js?v=profile3" defer></script></body></html>
+<script src="owner.js?v=manga5" defer></script></body></html>

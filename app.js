@@ -32,6 +32,8 @@
   let searchQuery = "";
   let filteredWorks = [];
   let currentLightboxIdx = -1;
+  let currentMangaPage=0;
+  const mangaPages=w=>w.category==='manga' ? (Array.isArray(w.pages)&&w.pages.length?w.pages:[w.image]) : [];
 
   // ---------- DOM Shortcuts ----------
   const $ = (id) => document.getElementById(id);
@@ -247,7 +249,7 @@
               <span class="mono-meta">${escapeHtml(w.year || "")}</span>
             </div>
             <h3 class="work-card-title">${escapeHtml(w.title)}</h3>
-            <p class="work-card-medium">${escapeHtml(w.medium || "")}</p>
+            <p class="work-card-medium">${escapeHtml(w.medium || "")}${w.category==="manga" ? ` · ${mangaPages(w).length} page${mangaPages(w).length===1?"":"s"} · Read manga` : ""}</p>
           </div>
         </article>
       `
@@ -275,19 +277,25 @@
   }
 
   // ---------- Lightbox ----------
-  function openLightbox(index) {
+  function openLightbox(index, page=0) {
     if (!filteredWorks.length) return;
     currentLightboxIdx = (index + filteredWorks.length) % filteredWorks.length;
     const w = filteredWorks[currentLightboxIdx];
 
-    $("lightboxImg").src = safeImgSrc(w.image);
-    $("lightboxImg").alt = w.title;
+    const pages=mangaPages(w);
+    currentMangaPage=pages.length?Math.max(0,Math.min(page,pages.length-1)):0;
+    $("lightboxImg").src = safeImgSrc(pages.length?pages[currentMangaPage]:w.image);
+    $("lightboxImg").alt = w.title+(pages.length?' — Page '+(currentMangaPage+1):'');
+    $("lightboxPrev").disabled=!!pages.length&&currentMangaPage===0;
+    $("lightboxNext").disabled=!!pages.length&&currentMangaPage===pages.length-1;
+    $("lightboxPrev").setAttribute("aria-label",pages.length?"Previous page":"Previous artwork");
+    $("lightboxNext").setAttribute("aria-label",pages.length?"Next page":"Next artwork");
     $("lightboxCategory").textContent = categoryLabel(w.category);
     $("lightboxYear").textContent = w.year || "";
     $("lightboxTitle").textContent = w.title;
     $("lightboxMedium").textContent = w.medium || "";
     $("lightboxDesc").textContent = w.description || "";
-    $("lightboxCounter").textContent = `${currentLightboxIdx + 1} / ${filteredWorks.length}`;
+    $("lightboxCounter").textContent = pages.length?`Page ${currentMangaPage+1} / ${pages.length}`:`${currentLightboxIdx + 1} / ${filteredWorks.length}`;
     $("lightboxTags").innerHTML = (w.tags || [])
       .map((t) => `<span class="skill-tag">${escapeHtml(t)}</span>`)
       .join("");
@@ -303,7 +311,13 @@
 
   function stepLightbox(delta) {
     if ($("lightbox").classList.contains("hidden")) return;
-    openLightbox(currentLightboxIdx + delta);
+    const w=filteredWorks[currentLightboxIdx];
+    if(!w)return;
+    const pages=mangaPages(w);
+    if(pages.length){
+      const next=currentMangaPage+delta;
+      if(next>=0&&next<pages.length)openLightbox(currentLightboxIdx,next);
+    }else openLightbox(currentLightboxIdx + delta);
   }
 
   function bindEvents() {

@@ -63,13 +63,16 @@
     if (!data.profile || !Array.isArray(data.works) || !Array.isArray(data.categories)) throw Error('ข้อมูลเว็บไม่ครบ');
     return {head,tree:commit.tree.sha,data,prefix:src.slice(0,src.indexOf(marker))+marker};
   }
-  async function publish(next,original,file) {
+  const workImages=w=>w ? [...new Set([w.image,...(Array.isArray(w.pages)?w.pages:[])].filter(Boolean))] : [];
+  async function publish(next,original,file,mangaUploads=[]) {
     const old = snapshot;
     if ((await api(repo+'/git/ref/heads/main')).object.sha !== old.head)
       throw Error('มีการอัปเดตจากที่อื่น กรุณาโหลดหน้าใหม่ก่อนแก้ไข เพื่อไม่ให้เขียนทับงานอื่น');
     const entries = [];
     const entry = (path,values) => entries.push({path,mode:'100644',type:'blob',...values});
-    if (file) {
+    const uploads=[...(file?[{path:next.image,file}]:[]),...mangaUploads];
+    for (const upload of uploads) {
+      const file=upload.file;
       const encoded = await new Promise((resolve,reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result.split(',')[1]);
@@ -77,15 +80,17 @@
         reader.readAsDataURL(file);
       });
       const blob = await api(repo+'/git/blobs','POST',{encoding:'base64',content:encoded});
-      entry(next.image,{sha:blob.sha});
+      entry(upload.path,{sha:blob.sha});
     }
     let works = old.data.works.filter(w => w.id !== original?.id);
     if (next) {
       if (next.featured) works = works.map(w=>({...w,featured:false}));
       works.splice(original ? old.data.works.indexOf(original) : 0,0,next);
     }
-    if (original && managed.test(original.image) && old.data.profile.avatar !== original.image && !works.some(w=>w.image===original.image))
-      entry(original.image,{sha:null});
+    const referenced=new Set(works.flatMap(workImages));
+    for(const path of workImages(original)){
+      if(managed.test(path)&&old.data.profile.avatar!==path&&!referenced.has(path))entry(path,{sha:null});
+    }
     const data = {...old.data,works};
     entry('data.js',{content:old.prefix+JSON.stringify(data,null,2)+';\n'});
     const tree = await api(repo+'/git/trees','POST',{base_tree:old.tree,tree:entries});
@@ -166,6 +171,71 @@
     });
   };
   let currentDraft = null;
+  let mangaPages=[], mangaUrls=[];
+  const extensions={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
+  const validFile=f=>f && extensions[f.type] && f.size>0 && f.size<=10*1024*1024;
+  function freshPage(file){
+    return {path:'images/works/'+crypto.randomUUID()+'.'+extensions[file.type],file};
+  }
+  function renderMangaPages(){
+    mangaUrls.forEach(u=>URL.revokeObjectURL(u));mangaUrls=[];
+    const list=$('mangaPages');list.replaceChildren();
+    mangaPages.forEach((page,index)=>{
+      const row=document.createElement('article'),img=document.createElement('img'),info=document.createElement('div');
+      if(page.file){img.src=URL.createObjectURL(page.file);mangaUrls.push(img.src)}
+      else img.src=thumbnails.get(page.path)||page.path;
+      img.alt='Page '+(index+1);
+      info.textContent='หน้า '+(index+1)+(index===0?' · ปก':'')+(page.file?' · '+page.file.name:'');
+      info.append(document.createElement('br'));
+      const make=(label,action,disabled=false)=>{
+        const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=disabled;b.onclick=action;info.append(b);
+      };
+      make('↑ ขึ้น',()=>{[mangaPages[index-1],mangaPages[index]]=[mangaPages[index],mangaPages[index-1]];renderMangaPages()},index===0);
+      make('↓ ลง',()=>{[mangaPages[index+1],mangaPages[index]]=[mangaPages[index],mangaPages[index+1]];renderMangaPages()},index===mangaPages.length-1);
+      make('ลบหน้า',()=>{mangaPages.splice(index,1);renderMangaPages()});
+      row.append(img,info);list.append(row);
+    });
+  }
+  function syncManga(){
+    const isManga=$('category').value==='manga';
+    $('mangaPanel').hidden=!isManga;
+    $('singleFileLabel').hidden=isManga;
+    // Owner label has display:block; ensure hidden is respected.
+    $('singleFileLabel').style.display=isManga?'none':'';
+    $('singlePreview').hidden=isManga;
+    if(isManga)renderMangaPages();
+  }
+  function restoreManga(work,uploads=[],legacyFile=null){
+    mangaPages=work?.category==='manga' ? (Array.isArray(work.pages)&&work.pages.length?work.pages:[work.image]).filter(Boolean).map(path=>({path,file:uploads.find(u=>u.path===path)?.file||(path===work.image?legacyFile:null)||null})) : [];
+    syncManga();
+  }
+  $('category').onchange=()=>{
+    if($('category').value!=='manga'&&mangaPages.length>0){
+      $('category').value='manga';message('หากต้องการเปลี่ยนหมวด กรุณาลบหน้ามังงะในแบบฟอร์มก่อน',true);
+    }else if($('category').value==='manga'&&!mangaPages.length){
+      const file=$('file').files[0]||currentDraft?.file;
+      if(validFile(file))mangaPages=[freshPage(file)];
+      else if(editing?.image)mangaPages=[{path:editing.image,file:null}];
+      $('file').value='';
+      if(currentDraft)currentDraft.file=null;
+    }
+    syncManga();
+  };
+  $('mangaFiles').onchange=()=>{
+    const selected=Array.from($('mangaFiles').files);
+    $('mangaFiles').value='';
+    if(!selected.length)return;
+    if(selected.some(f=>!validFile(f)))return message('ทุกหน้าต้องเป็น JPG, PNG หรือ WebP ขนาดไม่เกิน 10 MB',true);
+    selected.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));
+    mangaPages.push(...selected.map(freshPage));
+    renderMangaPages();
+  };
+  async function checkPage(file){
+    const url=URL.createObjectURL(file);
+    try{const img=new Image();img.src=url;await img.decode()}
+    catch{throw Error('เปิดภาพไม่ได้: '+file.name)}
+    finally{URL.revokeObjectURL(url)}
+  }
   function drafts(action) {
     return new Promise((resolve,reject)=>{
       const request = indexedDB.open('zherryace-owner-drafts',1);
@@ -207,6 +277,7 @@
           $('preview').src=previewUrl;
           $('preview').hidden=false;
         } else preview(source(row.work));
+        restoreManga(row.work,row.mangaUploads||[],row.file||null);
         $('heading').scrollIntoView({block:'center'});
       };
       const remove = document.createElement('button');
@@ -225,7 +296,7 @@
     currentDraft = null;
     editing=null; $('editor').reset(); $('year').value=String(new Date().getFullYear());
     $('heading').textContent='เพิ่มผลงาน'; $('save').textContent='บันทึกภาพ';
-    preview('');
+    preview(''); mangaPages=[];renderMangaPages();syncManga();
   }
   const thumbnails = new Map();
   function source(w) {return thumbnails.get(w.image) || w.image}
@@ -236,7 +307,7 @@
     for(const w of works){
       const row=document.createElement('article'), img=document.createElement('img'), info=document.createElement('div');
       img.src=source(w);img.alt=w.title;img.loading='lazy';
-      info.textContent=(w.featured?'★ ':'')+w.title;
+      info.textContent=(w.featured?'★ ':'')+w.title+(w.category==='manga'?' · '+(w.pages?.length||1)+' หน้า':'');
       info.append(document.createElement('br'));
       const edit=document.createElement('button'), del=document.createElement('button');
       edit.textContent='แก้ไข';del.textContent='ลบ';del.className='danger';
@@ -245,7 +316,7 @@
         fields.forEach(id=>$(id).value=w[id]||'');
         $('featured').checked=!!w.featured;$('tags').value=(w.tags||[]).join(', ');
         $('heading').textContent='แก้ไขผลงาน';$('save').textContent='บันทึกการแก้ไข';
-        preview(source(w));$('heading').scrollIntoView({block:'center'});
+        preview(source(w));restoreManga(w);$('heading').scrollIntoView({block:'center'});
       };
       del.onclick=()=>{if(confirm('ลบ “'+w.title+'” จากเว็บสาธารณะหรือไม่?'))run(()=>publish(null,w,null))};
       info.append(edit,del);row.append(img,info);$('list').append(row);
@@ -288,8 +359,10 @@
     e.preventDefault();
     if (busy || !token) return;
     run(async()=>{
-      const f=$('file').files[0] || currentDraft?.file;
-      if(!f&&!editing) throw Error('เลือกรูปที่จะเผยแพร่ก่อน');
+      const isManga=$('category').value==='manga';
+      const f=isManga?null:($('file').files[0] || currentDraft?.file);
+      if(!isManga&&!f&&!editing) throw Error('เลือกรูปที่จะเผยแพร่ก่อน');
+      if(isManga&&!mangaPages.length)throw Error('เพิ่มหน้ามังงะอย่างน้อยหนึ่งหน้า');
       const next=editing?{...editing}:{id:currentDraft?.work.id || crypto.randomUUID()};
       fields.forEach(id=>next[id]=$(id).value.trim());
       if(!next.title)throw Error('ใส่ชื่อผลงานก่อน');
@@ -300,11 +373,19 @@
         const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[f.type];
         next.image='images/works/'+crypto.randomUUID()+'.'+ext;
       }
-      const draft = {id:currentDraft?.id || next.id,work:next,original:editing,file:f};
+      let mangaUploads=[];
+      if(isManga){
+        next.pages=mangaPages.map(p=>p.path);
+        next.image=next.pages[0];
+        mangaUploads=mangaPages.filter(p=>p.file).map(p=>({path:p.path,file:p.file}));
+        for(const u of mangaUploads)await checkPage(u.file);
+      }else delete next.pages;
+      const draft = {id:currentDraft?.id || next.id,work:next,original:editing,file:f,mangaUploads};
       $('save').textContent='กำลังบันทึก…';
       try {
         if(f) thumbnails.set(next.image,URL.createObjectURL(f));
-        await publish(next,editing,f);
+        for(const u of mangaUploads){if(!thumbnails.has(u.path))thumbnails.set(u.path,URL.createObjectURL(u.file))}
+        await publish(next,editing,f,mangaUploads);
       } catch (error) {
         currentDraft=draft;
         try {
