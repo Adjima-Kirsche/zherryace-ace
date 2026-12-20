@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "c2827bdc-19b0-4814-b95e-9d821e3465d5",
+      "title": "Trainer Red (Alola)",
+      "category": "drawing",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/c610053a-a948-452c-a2cc-423dfc3a6f8c.jpg"
+    },
+    {
       "id": "5e74e9a9-6cd6-4217-ae1d-d52a4cffb4b3",
       "title": "Your boi Guzma",
       "category": "drawing",
