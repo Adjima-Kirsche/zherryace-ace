@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "075c9539-7129-4fcd-82fa-c919c96ca47b",
+      "title": "Haikyu anatomy sketch",
+      "category": "digital-artist",
+      "year": "2023",
+      "medium": "",
+      "description": "Sketching",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/8cbcaed1-f683-44eb-9ea6-3b29e12752f1.jpg"
+    },
+    {
       "id": "61b28e6d-38a6-4d2f-8399-be22fa40ce0a",
       "title": "Chrollo Lucilfer",
       "category": "doodle-art",
