@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "5515f5ed-4317-4d10-8991-4baabd7a7e8d",
+      "title": "Weather report",
+      "category": "digital-artist",
+      "year": "2022",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/a84fd17b-fcbc-4c4a-a213-dd7ab7e8e480.jpg"
+    },
+    {
       "id": "d6cde029-6804-4a62-b61f-a9c30cdc75b3",
       "title": "bruno bucciarati",
       "category": "drawing",
