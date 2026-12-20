@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "d9bbae93-ef67-4d60-a0d7-7c3d4e8b92d1",
+      "title": "ELLE",
+      "category": "drawing",
+      "year": "2023",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/32f94854-8d3c-40f1-aedf-2b1eb820c35e.jpg"
+    },
+    {
       "id": "5409d31a-b6e6-49fb-a1c3-e0770163f658",
       "title": "Kono Dio Da!!",
       "category": "doodle-art",
