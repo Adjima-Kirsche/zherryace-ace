@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "d6cde029-6804-4a62-b61f-a9c30cdc75b3",
+      "title": "bruno bucciarati",
+      "category": "drawing",
+      "year": "2019",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/9c03d4a3-ef4a-4391-a98b-449903834d8e.jpg"
+    },
+    {
       "id": "789a6b7e-c871-4d3d-a9f6-0508e2f12930",
       "title": "Ogerpon",
       "category": "doodle-art",
