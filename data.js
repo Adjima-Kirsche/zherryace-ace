@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "46175086-c34c-4e82-97e0-ab19ef0f6db6",
+      "title": "1000047577",
+      "category": "doodle-art",
+      "year": "2024",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/ab94aef9-0b9f-4932-afd5-3cde2e2df932.jpg"
+    },
+    {
       "id": "0aabcb65-9b98-48ad-840c-7ad4bc3906df",
       "title": "Kenma and the light cat",
       "category": "digital-artist",
