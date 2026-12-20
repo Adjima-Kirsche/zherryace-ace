@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "2c52f6c7-09d9-49e4-b168-01b1b8e71705",
+      "title": "NESSA &Milotic",
+      "category": "drawing",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/a02da901-fb64-4ea1-a2db-f39374ff5aff.jpg"
+    },
+    {
       "id": "c2827bdc-19b0-4814-b95e-9d821e3465d5",
       "title": "Trainer Red (Alola)",
       "category": "drawing",
