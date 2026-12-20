@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "5409d31a-b6e6-49fb-a1c3-e0770163f658",
+      "title": "Kono Dio Da!!",
+      "category": "doodle-art",
+      "year": "2021",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/d25efde0-b4c4-49c8-8f5c-d7818e04b1ba.jpg"
+    },
+    {
       "id": "960286ce-eada-4aa7-95cd-6cf339be8ab8",
       "title": "The last thought of Rengoku",
       "category": "manga",
