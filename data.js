@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "38920a63-08b0-4866-b5ee-4a479cc67c6f",
+      "title": "Giorno clean sketch",
+      "category": "digital-artist",
+      "year": "2026",
+      "medium": "",
+      "description": "And sketching",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/3a2ee234-3d35-4c8f-bcb3-8c93de6fa36d.jpg"
+    },
+    {
       "id": "5515f5ed-4317-4d10-8991-4baabd7a7e8d",
       "title": "Weather report",
       "category": "digital-artist",
