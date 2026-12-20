@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "5e74e9a9-6cd6-4217-ae1d-d52a4cffb4b3",
+      "title": "Your boi Guzma",
+      "category": "drawing",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/da0a08fd-c8c2-4eeb-aa43-383b1c9c47ba.jpg"
+    },
+    {
       "id": "278bb9da-b3d8-4262-aabc-0ee21fd73e3d",
       "title": "The Gifth",
       "category": "manga",
