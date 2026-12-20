@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "bb83ff63-e487-4557-b1a5-f9439ccc3191",
+      "title": "Red and Blue",
+      "category": "drawing",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/d47364af-72fd-499f-ad07-0d891aac9007.jpg"
+    },
+    {
       "id": "c9c96db1-62c8-4e13-9f10-27347ba4b6d2",
       "title": "Jojo and Danny",
       "category": "drawing",
