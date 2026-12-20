@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "960286ce-eada-4aa7-95cd-6cf339be8ab8",
+      "title": "The last thought of Rengoku",
+      "category": "digital-artist",
+      "year": "2024",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/f21f2dda-3516-4c94-b2a9-0e4796dfd6fd.jpg"
+    },
+    {
       "id": "46175086-c34c-4e82-97e0-ab19ef0f6db6",
       "title": "1000047577",
       "category": "doodle-art",
