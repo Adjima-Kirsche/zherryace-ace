@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "777593fb-371b-48a8-bb5f-cca2e3766b94",
+      "title": "Leon Signa suit pkmn DX",
+      "category": "drawing",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/96d7a20c-6b58-40fd-8628-0f8d99ae70a0.jpg"
+    },
+    {
       "id": "2c52f6c7-09d9-49e4-b168-01b1b8e71705",
       "title": "NESSA &Milotic",
       "category": "drawing",
