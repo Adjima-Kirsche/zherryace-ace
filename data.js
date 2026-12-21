@@ -118,6 +118,12 @@ window.DEFAULT_PORTFOLIO_DATA = {
       "description": "Casual sketches, gesture drawings, and anatomy studies, often completed within 10 minutes. Focused on movement, structure, and spontaneous expression rather than polished details."
     },
     {
+      "id": "portrait-art",
+      "label": "Portrait Art",
+      "folder": "images/portrait-art/",
+      "description": "Portrait drawings and paintings exploring facial expressions, likeness, character, and emotion."
+    },
+    {
       "id": "doodle-art",
       "label": "Doodle Art",
       "folder": "images/doodle-art/"
