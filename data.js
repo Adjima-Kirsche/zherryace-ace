@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "148fc45a-7e07-4a97-821a-a1b8ca08e36a",
+      "title": "Inkrober Moon",
+      "category": "digital-artist",
+      "year": "2019",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/dbfbb747-6b27-4616-8c20-d44adffc9f2c.jpg"
+    },
+    {
       "id": "10f0ea26-25d9-48b0-9ed3-b3f6a1fa3571",
       "title": "The brother",
       "category": "doodle-art",
