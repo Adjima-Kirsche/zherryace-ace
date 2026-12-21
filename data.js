@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "e8522054-35bb-4e96-9d8b-fa7a75eab5fe",
+      "title": "Armored Titan",
+      "category": "drawing",
+      "year": "2018",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/5a741cd2-5a37-4dd9-a196-e94016a2b0b1.jpg"
+    },
+    {
       "id": "148fc45a-7e07-4a97-821a-a1b8ca08e36a",
       "title": "Inkrober Moon",
       "category": "digital-artist",
