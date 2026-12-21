@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "184e8b8a-8b06-4514-ac94-354f7e817099",
+      "title": "Rengoku Umaiiii",
+      "category": "doodle-art",
+      "year": "2020",
+      "medium": "",
+      "description": "Digital art by Photoshop",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/60c7f9ca-f1a7-48aa-be68-a486c2b48a24.jpg"
+    },
+    {
       "id": "bb83ff63-e487-4557-b1a5-f9439ccc3191",
       "title": "Red and Blue",
       "category": "drawing",
