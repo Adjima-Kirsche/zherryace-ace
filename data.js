@@ -135,6 +135,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "10f0ea26-25d9-48b0-9ed3-b3f6a1fa3571",
+      "title": "The brother",
+      "category": "doodle-art",
+      "year": "2020",
+      "medium": "",
+      "description": "Digital art by Photoshop",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/ee1ef44c-dbbc-4e0b-b96a-266037a237f2.jpg"
+    },
+    {
       "id": "184e8b8a-8b06-4514-ac94-354f7e817099",
       "title": "Rengoku Umaiiii",
       "category": "doodle-art",
