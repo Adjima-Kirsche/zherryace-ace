@@ -158,6 +158,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "9099e787-747a-4ad3-8ab4-d7bde30189cd",
+      "title": "ลุ่มหลงดงตาล",
+      "category": "infographic",
+      "year": "2021",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/629dbb03-d71d-4a4e-ac13-8653d396f312.png"
+    },
+    {
       "id": "fa166c72-dc5d-41e8-afcc-5ebb02c21699",
       "title": "การสานปลาตะเพียน",
       "category": "infographic",
