@@ -93,7 +93,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
       "items": [
         "Drawing Fundamentals",
         "Portfolio Coaching",
-        "Kids Art Workshops",
+        "Art Workshops & Mentoring",
         "Color Theory Basics",
         "Character Design Class",
         "Visual Critique"
@@ -135,8 +135,15 @@ window.DEFAULT_PORTFOLIO_DATA = {
     },
     {
       "id": "teaching-kids",
-      "label": "Teaching Kids",
-      "folder": "images/teaching-kids/"
+      "label": "Teaching",
+      "folder": "images/teaching-kids/",
+      "description": "Art education and mentoring for children and older students."
+    },
+    {
+      "id": "ux-ui",
+      "label": "UX/UI Design",
+      "folder": "images/ux-ui/",
+      "description": "User experience and interface design, wireframes, prototypes, and digital product design."
     }
   ],
   "works": [
