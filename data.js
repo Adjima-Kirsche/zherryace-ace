@@ -141,6 +141,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "f38d1bae-279b-4756-923e-53dcd5e39c10",
+      "title": "Good morning Moriohcho!",
+      "category": "digital-artist",
+      "year": "2026",
+      "medium": "",
+      "description": "Minimal graphics art",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/25ab604d-da53-4de0-9692-cf45925ed2df.png"
+    },
+    {
       "id": "09ee2d8a-fdc8-4da5-9cb1-a3c55108e370",
       "title": "GO Johnny Go",
       "category": "digital-artist",
