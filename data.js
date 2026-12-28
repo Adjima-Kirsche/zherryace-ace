@@ -158,6 +158,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "fa166c72-dc5d-41e8-afcc-5ebb02c21699",
+      "title": "การสานปลาตะเพียน",
+      "category": "infographic",
+      "year": "2021",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/9e6093cb-662a-4640-a60c-57523c24b715.png"
+    },
+    {
       "id": "889732cc-de21-4c1f-bbfd-aba448de0aeb",
       "title": "บ้านสวนเกษตร",
       "category": "infographic",
