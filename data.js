@@ -45,7 +45,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     "socials": {
       "tumblr": "https://zherryace.tumblr.com",
       "github": "https://github.com/Adjima-Kirsche",
-      "email": "",
+      "email": "zherryace@gmail.com",
       "instagram": "",
       "twitter": ""
     }
