@@ -381,7 +381,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     {
       "id": "075c9539-7129-4fcd-82fa-c919c96ca47b",
       "title": "Haikyu anatomy sketch",
-      "category": "digital-artist",
+      "category": "drawing",
       "year": "2023",
       "medium": "",
       "description": "Sketching",
