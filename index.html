@@ -4,24 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>zherryace — Art Portfolio</title>
-  <meta name="description" content="Minimalist Bento Grid art portfolio by zherryace showcasing Digital Artist, Drawing, Doodle Art, Manga, and Teaching Kids." />
+  <meta name="description" content="zherryace — an artist portfolio of illustration, portrait art, sketchbook, doodles, manga and teaching." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <style>
-    @media (min-width: 1025px) {
-      #heroSpotlight.hidden ~ .hero-stats { grid-column: span 4; }
-      #heroSpotlight.hidden ~ .hero-styles { grid-column: span 8; }
-    }
-    @media (max-width: 1024px) {
-      #heroSpotlight.hidden ~ .hero-stats { grid-column: span 12; }
-    }
-    .lightbox-nav:disabled { opacity: .3; cursor: default; pointer-events: none; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=editorial1" />
+
 </head>
 <body>
-  <!-- Sticky Minimal Navigation -->
+  <!-- Site navigation -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Home">
@@ -30,115 +21,46 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#works">Works</a>
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
-        <a href="#works">Works</a>
         <a href="#contact">Contact</a>
       </nav>
 
-      <div class="header-actions">
-        
-      </div>
+
     </div>
   </header>
 
   <main id="top" class="container page-main">
-    <!-- HERO BENTO GRID -->
-    <section class="hero-bento" aria-label="Artist Introduction">
-      <!-- Primary Intro Card -->
-      <article class="bento-card hero-intro">
-        <div class="hero-top-meta">
-          <span class="pill pill-red" id="heroAvailability">Commissions Closed</span>
-          <span class="mono-meta" id="heroLocation">THAILAND</span>
-        </div>
-
-        <h1 class="hero-title" id="heroDisplayName">Cherry (zherryace)</h1>
-        <p class="hero-role" id="heroRole">Digital Artist &amp; Traditional Sketch Illustrator</p>
-        <p class="hero-tagline" id="heroTagline">Blending hand-drawn graphite structure with bold digital storytelling.</p>
-
+    <section class="editorial-hero" aria-label="Featured artwork">
+      <div class="hero-copy">
+        <div class="hero-topline"><span>Selected artwork</span><span id="spotlightCat">Digital Art</span></div>
+        <h1 id="spotlightTitle" class="hero-title">Diosour Brando</h1>
+        <div class="hero-credit"><span id="heroBrandCode">@zherryace</span><span id="heroLocation">THAILAND</span></div>
+        <p id="heroTagline" class="hero-tagline">Blending hand-drawn graphite structure with bold digital storytelling.</p>
         <div class="hero-cta-row">
-          <a href="#works" class="btn btn-primary">Explore Works</a>
-          <a href="#contact" class="btn btn-ghost">Contact</a>
+          <a href="#works" class="btn btn-primary">Explore works <span aria-hidden="true">↘</span></a>
+          <a href="#about" class="text-link">Meet the artist <span aria-hidden="true">↗</span></a>
         </div>
-      </article>
-
-      <!-- Portrait / Emblem Card -->
-      <article class="bento-card hero-avatar-card">
-        <img id="heroAvatar" src="images/avatar.svg" alt="zherryace emblem" class="hero-avatar-img" />
-        <div class="avatar-caption">
-          <span class="mono-meta">ARTIST ARCHIVE</span>
-          <span class="mono-meta accent-text" id="heroBrandCode">@zherryace</span>
-        </div>
-      </article>
-
-      <!-- Featured Spotlight Card -->
-      <article class="bento-card hero-spotlight hidden" id="heroSpotlight" role="button" tabindex="0" aria-label="Open featured artwork">
-        <div class="spotlight-media">
-          <img id="spotlightImg" alt="Featured artwork" />
-          <span class="spotlight-badge">FEATURED</span>
-        </div>
-        <div class="spotlight-info">
-          <span class="mono-meta" id="spotlightCat"></span>
-          <h2 id="spotlightTitle"></h2>
-        </div>
-      </article>
-
-      <!-- Quick Stats Card (Dark Makoa Contrast Tile) -->
-      <article class="bento-card bento-dark hero-stats">
-        <span class="mono-meta muted-light">INDEX OVERVIEW</span>
-        <div class="stats-grid">
-          <div class="stat-item">
-            <strong id="statWorksCount">0</strong>
-            <span>Selected Works</span>
-          </div>
-          <div class="stat-item">
-            <strong id="statCategoriesCount">5</strong>
-            <span>Disciplines</span>
-          </div>
-          <div class="stat-item">
-            <strong id="statYearsActive">22</strong>
-            <span>Years Drawing</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Signature Styles Tile -->
-      <article class="bento-card hero-styles">
-        <span class="mono-meta accent-text">SIGNATURE APPROACH</span>
-        <div id="signatureStylesList" class="styles-list"></div>
+      </div>
+      <article class="hero-spotlight" id="heroSpotlight" role="button" tabindex="0" aria-label="Open featured artwork">
+        <div class="spotlight-media"><img id="spotlightImg" src="images/works/c072a1f5-1d36-4bb8-a009-9e1dc6e53ad6.jpg" alt="Diosour Brando" fetchpriority="high" /></div>
+        <div class="spotlight-info"><span>View artwork</span><span aria-hidden="true">↗</span></div>
       </article>
     </section>
-
-    <!-- ABOUT SECTION -->
-    <section id="about" class="section-block">
-      <div class="section-head">
-        <span class="section-index">01 / ABOUT</span>
-        <h2>Practice &amp; Approach</h2>
-      </div>
-
-      <div class="about-bento">
-        <article class="bento-card about-main">
-          <p class="lead-text" id="aboutBio"></p>
-          <p class="secondary-text" id="aboutBioSecondary"></p>
-        </article>
-      </div>
-    </section>
-
-    <!-- SKILLS SECTION -->
-    <section id="skills" class="section-block">
-      <div class="section-head">
-        <span class="section-index">02 / SKILLS &amp; TOOLS</span>
-        <h2>Mediums &amp; Workflow</h2>
-      </div>
-      <div id="skillsGrid" class="skills-bento"></div>
-    </section>
+    <div class="archive-strip" aria-label="Portfolio overview">
+      <span><strong id="statWorksCount">0</strong> works</span>
+      <span><strong id="statCategoriesCount">6</strong> disciplines</span>
+      <span><strong id="statYearsActive">22</strong> years drawing</span>
+      <span id="heroAvailability">Commissions Closed</span>
+    </div>
 
     <!-- WORKS GALLERY SECTION -->
     <section id="works" class="section-block">
       <div class="section-head works-head">
         <div>
-          <span class="section-index">03 / SELECTED WORKS</span>
-          <h2>Gallery Archive</h2>
+          <span class="section-index">THE ARCHIVE</span>
+          <h2>Selected works.</h2>
         </div>
 
         <div class="works-controls">
@@ -164,17 +86,45 @@
       </div>
     </section>
 
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-block">
+      <div class="section-head">
+        <span class="section-index">THE ARTIST</span>
+        <h2>Behind the work.</h2>
+      </div>
+
+      <div class="about-bento">
+        <div class="artist-portrait"><img id="heroAvatar" src="images/avatar.svg" alt="Artist profile" loading="lazy" /></div>
+        <article class="about-main">
+          <h3 id="heroDisplayName">Cherry (zherryace)</h3>
+          <p id="heroRole" class="artist-role"></p>
+          <p class="lead-text" id="aboutBio"></p>
+          <p class="secondary-text" id="aboutBioSecondary"></p>
+        </article>
+        <div class="signature-block"><h3>Signature approach</h3><div id="signatureStylesList" class="styles-list"></div></div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section-block">
+      <div class="section-head">
+        <span class="section-index">PRACTICE</span>
+        <h2>Mediums &amp; Workflow</h2>
+      </div>
+      <div id="skillsGrid" class="skills-bento"></div>
+    </section>
+
     <!-- CONTACT SECTION -->
     <section id="contact" class="section-block">
       <div class="section-head">
-        <span class="section-index">04 / CONTACT</span>
+        <span class="section-index">CONTACT</span>
         <h2>Connect &amp; Follow</h2>
       </div>
 
       <div class="contact-bento">
         <article class="bento-card bento-red contact-cta-card">
-          <span class="mono-meta light-meta">AVAILABLE FOR PROJECTS</span>
-          <h3>Let’s make something sharp, expressive, and memorable.</h3>
+          
+          <h3>Connect with the artist.</h3>
           <p>Commissions are currently closed. Thank you for visiting my portfolio!</p>
           <button id="copyHandleBtn" class="btn btn-white" type="button">Copy Handle @zherryace</button>
         </article>
@@ -230,6 +180,7 @@
   <!-- Toast feedback -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=manga5"></script>
+  <script src="app.js?v=editorial1"></script>
 </body>
 </html>
+
