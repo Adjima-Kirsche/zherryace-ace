@@ -158,6 +158,23 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "f60ca544-fe73-42e9-96c0-dad26f1faba4",
+      "title": "Wallet App",
+      "category": "ux-ui",
+      "year": "2019",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "pages": [
+        "images/works/abde506c-295b-465b-ad0f-c40865568843.png",
+        "images/works/0fe1a46c-db73-4be7-8f94-5efae1b2514c.png",
+        "images/works/bf6e7f1e-a9b6-4551-a719-06fb70f9fe20.png",
+        "images/works/04cb940c-5614-470d-b21a-7265915bb61c.png"
+      ],
+      "image": "images/works/abde506c-295b-465b-ad0f-c40865568843.png"
+    },
+    {
       "id": "c67cae92-2afe-49a6-92f3-b8c2369defeb",
       "title": "บ้านช่างเกวียน",
       "category": "infographic",
