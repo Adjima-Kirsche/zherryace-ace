@@ -158,6 +158,23 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "150a5ab8-76cb-4423-b5ca-5ebd62b84a59",
+      "title": "Jaidee Webapplication",
+      "category": "ux-ui",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "pages": [
+        "images/works/ceb77714-ae0d-40c5-b3d4-409e48d2c65a.png",
+        "images/works/8088ab0d-00d5-4363-af6b-bb897a2a0e4a.png",
+        "images/works/4e2d20c1-20c4-4807-af01-2df92fc26aec.png",
+        "images/works/eb14d78e-989f-4839-a034-fa5d781739cd.png"
+      ],
+      "image": "images/works/ceb77714-ae0d-40c5-b3d4-409e48d2c65a.png"
+    },
+    {
       "id": "a4fc825b-a426-4b5d-9ec1-afbbcd44388e",
       "title": "Happy birthday Daichi",
       "category": "digital-artist",
