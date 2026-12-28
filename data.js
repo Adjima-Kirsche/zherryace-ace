@@ -144,6 +144,16 @@ window.DEFAULT_PORTFOLIO_DATA = {
       "label": "UX/UI Design",
       "folder": "images/ux-ui/",
       "description": "User experience and interface design, wireframes, prototypes, and digital product design."
+    },
+    {
+      "id": "infographic",
+      "label": "Infographic",
+      "folder": "images/infographic/"
+    },
+    {
+      "id": "line-sticker",
+      "label": "LINE Sticker",
+      "folder": "images/line-sticker/"
     }
   ],
   "works": [
