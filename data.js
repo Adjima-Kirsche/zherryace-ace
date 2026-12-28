@@ -141,6 +141,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "09ee2d8a-fdc8-4da5-9cb1-a3c55108e370",
+      "title": "GO Johnny Go",
+      "category": "digital-artist",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/aa4c9429-a8e3-4d5e-9a73-21e8a6b31a04.png"
+    },
+    {
       "id": "e8522054-35bb-4e96-9d8b-fa7a75eab5fe",
       "title": "Armored Titan",
       "category": "drawing",
