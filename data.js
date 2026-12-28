@@ -141,6 +141,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "a4fc825b-a426-4b5d-9ec1-afbbcd44388e",
+      "title": "Happy birthday Daichi",
+      "category": "digital-artist",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/fce37bf8-5336-466f-8365-fccda871e547.png"
+    },
+    {
       "id": "f38d1bae-279b-4756-923e-53dcd5e39c10",
       "title": "Good morning Moriohcho!",
       "category": "digital-artist",
