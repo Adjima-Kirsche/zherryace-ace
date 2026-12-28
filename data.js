@@ -158,6 +158,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "6511bddd-6043-4603-bc4a-5e32a8cfbd53",
+      "title": "Pop Art portrait",
+      "category": "portrait-art",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/bbf5bbc5-f216-48a8-b6fe-147d8781e8df.jpg"
+    },
+    {
       "id": "49b9af8c-77bd-47f8-b23a-b7f0eac25f3c",
       "title": "Couple protrait",
       "category": "portrait-art",
