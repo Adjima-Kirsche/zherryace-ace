@@ -158,6 +158,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "889732cc-de21-4c1f-bbfd-aba448de0aeb",
+      "title": "บ้านสวนเกษตร",
+      "category": "infographic",
+      "year": "2021",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/fcc82c64-9421-44e1-8e52-c65864ae5f87.png"
+    },
+    {
       "id": "150a5ab8-76cb-4423-b5ca-5ebd62b84a59",
       "title": "Jaidee Webapplication",
       "category": "ux-ui",
