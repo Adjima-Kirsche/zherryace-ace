@@ -146,10 +146,12 @@
 
   function renderSpotlight() {
     const works = data.works || [];
-    const spot = works.find((w) => w.featured) || works[0];
+    const spot = works.find((w) => w.id === "d3fe7a94-b886-4369-8f6d-c147056593c8") || works.find((w) => w.featured) || works[0];
     const card = $("heroSpotlight");
     if (!spot) {
       card.classList.add("hidden");
+      $("spotlightTitle").textContent = data.profile.displayName;
+      $("spotlightCat").textContent = "";
       return;
     }
     card.classList.remove("hidden");
@@ -158,6 +160,7 @@
     $("spotlightCat").textContent = categoryLabel(spot.category).toUpperCase();
     $("spotlightTitle").textContent = spot.title;
     card.dataset.workId = spot.id;
+    card.setAttribute("aria-label", "View " + spot.title);
   }
 
   function renderFilterTabs() {
@@ -431,3 +434,4 @@
   });
   refreshGallery();
 })();
+
