@@ -158,6 +158,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "018d1dc2-11e9-4a1e-be98-3f5e0064f3c9",
+      "title": "ทุ่งนาป่าตาล",
+      "category": "infographic",
+      "year": "2021",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/9ffb6235-ae44-4d53-ac9e-c5e290c92b2e.png"
+    },
+    {
       "id": "9099e787-747a-4ad3-8ab4-d7bde30189cd",
       "title": "ลุ่มหลงดงตาล",
       "category": "infographic",
