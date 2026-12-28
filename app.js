@@ -32,8 +32,25 @@
   let searchQuery = "";
   let filteredWorks = [];
   let currentLightboxIdx = -1;
-  let currentMangaPage=0;
-  const mangaPages=w=>w.category==='manga' ? (Array.isArray(w.pages)&&w.pages.length?w.pages:[w.image]) : [];
+  let currentPage = 0;
+  const collections = new Map([
+    ['manga', {unit: 'Page', action: 'Read manga'}],
+    ['ux-ui', {unit: 'Screen', action: 'View Project'}],
+    ['line-sticker', {unit: 'Sticker', action: 'View Set'}]
+  ]);
+  function workPages(work) {
+    if (!collections.has(work.category)) return [];
+    return Array.isArray(work.pages) && work.pages.length ? work.pages : [work.image];
+  }
+  function workCaption(work) {
+    const group = collections.get(work.category);
+    const parts = [work.medium];
+    if (group) {
+      const n = workPages(work).length;
+      parts.push(n + ' ' + group.unit.toLowerCase() + (n === 1 ? '' : 's'), group.action);
+    }
+    return escapeHtml(parts.filter(Boolean).join(' · '));
+  }
 
   // ---------- DOM Shortcuts ----------
   const $ = (id) => document.getElementById(id);
@@ -252,7 +269,7 @@
               <span class="mono-meta">${escapeHtml(w.year || "")}</span>
             </div>
             <h3 class="work-card-title">${escapeHtml(w.title)}</h3>
-            <p class="work-card-medium">${escapeHtml(w.medium || "")}${w.category==="manga" ? ` · ${mangaPages(w).length} page${mangaPages(w).length===1?"":"s"} · Read manga` : ""}</p>
+            <p class="work-card-medium">${workCaption(w)}</p>
           </div>
         </article>
       `
@@ -285,20 +302,21 @@
     currentLightboxIdx = (index + filteredWorks.length) % filteredWorks.length;
     const w = filteredWorks[currentLightboxIdx];
 
-    const pages=mangaPages(w);
-    currentMangaPage=pages.length?Math.max(0,Math.min(page,pages.length-1)):0;
-    $("lightboxImg").src = safeImgSrc(pages.length?pages[currentMangaPage]:w.image);
-    $("lightboxImg").alt = w.title+(pages.length?' — Page '+(currentMangaPage+1):'');
-    $("lightboxPrev").disabled=!!pages.length&&currentMangaPage===0;
-    $("lightboxNext").disabled=!!pages.length&&currentMangaPage===pages.length-1;
-    $("lightboxPrev").setAttribute("aria-label",pages.length?"Previous page":"Previous artwork");
-    $("lightboxNext").setAttribute("aria-label",pages.length?"Next page":"Next artwork");
+    const pages=workPages(w);
+    const unit = collections.get(w.category)?.unit || 'Artwork';
+    currentPage=pages.length?Math.max(0,Math.min(page,pages.length-1)):0;
+    $("lightboxImg").src = safeImgSrc(pages.length?pages[currentPage]:w.image);
+    $("lightboxImg").alt = w.title+(pages.length?' — '+unit+' '+(currentPage+1):'');
+    $("lightboxPrev").disabled=!!pages.length&&currentPage===0;
+    $("lightboxNext").disabled=!!pages.length&&currentPage===pages.length-1;
+    $("lightboxPrev").setAttribute("aria-label","Previous "+unit.toLowerCase());
+    $("lightboxNext").setAttribute("aria-label","Next "+unit.toLowerCase());
     $("lightboxCategory").textContent = categoryLabel(w.category);
     $("lightboxYear").textContent = w.year || "";
     $("lightboxTitle").textContent = w.title;
     $("lightboxMedium").textContent = w.medium || "";
     $("lightboxDesc").textContent = w.description || "";
-    $("lightboxCounter").textContent = pages.length?`Page ${currentMangaPage+1} / ${pages.length}`:`${currentLightboxIdx + 1} / ${filteredWorks.length}`;
+    $("lightboxCounter").textContent = pages.length?`${unit} ${currentPage+1} / ${pages.length}`:`${currentLightboxIdx + 1} / ${filteredWorks.length}`;
     $("lightboxTags").innerHTML = (w.tags || [])
       .map((t) => `<span class="skill-tag">${escapeHtml(t)}</span>`)
       .join("");
@@ -316,9 +334,9 @@
     if ($("lightbox").classList.contains("hidden")) return;
     const w=filteredWorks[currentLightboxIdx];
     if(!w)return;
-    const pages=mangaPages(w);
+    const pages=workPages(w);
     if(pages.length){
-      const next=currentMangaPage+delta;
+      const next=currentPage+delta;
       if(next>=0&&next<pages.length)openLightbox(currentLightboxIdx,next);
     }else openLightbox(currentLightboxIdx + delta);
   }
