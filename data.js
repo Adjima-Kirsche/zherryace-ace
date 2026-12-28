@@ -158,6 +158,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "c67cae92-2afe-49a6-92f3-b8c2369defeb",
+      "title": "บ้านช่างเกวียน",
+      "category": "infographic",
+      "year": "2021",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/3e9b008f-2924-413d-aca1-86bc5b556a8b.png"
+    },
+    {
       "id": "a1311a0f-ae3b-4a45-ab1a-94f8e2c9e658",
       "title": "Wedding Card",
       "category": "infographic",
