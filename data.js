@@ -158,6 +158,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "a1311a0f-ae3b-4a45-ab1a-94f8e2c9e658",
+      "title": "Wedding Card",
+      "category": "infographic",
+      "year": "2021",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/1747d682-c0d8-4178-b8db-dd70c393197f.png"
+    },
+    {
       "id": "018d1dc2-11e9-4a1e-be98-3f5e0064f3c9",
       "title": "ทุ่งนาป่าตาล",
       "category": "infographic",
