@@ -21,7 +21,7 @@ button{border:0;background:#ededea;padding:9px 15px;border-radius:12px;cursor:po
 #layout{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start;margin-top:18px}#layout>*{min-width:0}
 .row>*{flex:1;min-width:0}article{padding:14px 0;border-bottom:1px solid #ddd}article img{width:72px;height:72px;object-fit:cover;border-radius:12px}article div{flex:1;min-width:130px;overflow-wrap:anywhere}article button{font-size:14px;margin:4px 6px 0 0}
 #preview{max-height:290px;max-width:100%;border-radius:10px}#login button{width:100%;margin-bottom:12px}
-@media(max-width:740px){#layout{grid-template-columns:1fr}nav{margin-bottom:16px}}
+@media(max-width:740px){#editor .row{flex-direction:column;align-items:stretch;gap:0}#layout{grid-template-columns:1fr}nav{margin-bottom:16px}}
 </style>
 </head>
 <body><main>
@@ -47,7 +47,7 @@ button{border:0;background:#ededea;padding:9px 15px;border-radius:12px;cursor:po
 <div id="layout">
 <form id="editor">
 <h2 id="heading">เพิ่มผลงาน</h2>
-<label id="singleFileLabel">รูปภาพ<input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label><div id="mangaPanel" hidden><h3>หน้ามังงะ / Manga pages</h3><label>เพิ่มหลายรูปพร้อมกัน<input id="mangaFiles" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><small>เลือกหลายรูปได้ในครั้งเดียว หรือเพิ่มรอบถัดไป จัดลำดับด้วยปุ่มขึ้น/ลง หน้าแรกเป็นปก กดบันทึกครั้งเดียวทั้งเรื่อง</small><div id="mangaPages"></div></div>
+<label id="singleFileLabel">รูปภาพ<input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label><div id="mangaPanel" hidden><h3 id="collectionHeading">ภาพในชุด</h3><label>เพิ่มหลายรูปพร้อมกัน<input id="mangaFiles" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><small>เลือกหลายรูปได้ในครั้งเดียว หรือเพิ่มรอบถัดไป จัดลำดับด้วยปุ่มขึ้น/ลง ภาพแรกเป็นปก กดบันทึกครั้งเดียวทั้งชุด</small><div id="mangaPages"></div></div>
 <small>JPG, PNG หรือ WebP สูงสุด 10 MB ต่อรูป อัปโหลดไฟล์ต้นฉบับ รวมถึงข้อมูลที่ฝังอยู่ในไฟล์</small>
 <p id="singlePreview"><img id="preview" alt="ตัวอย่างภาพ" hidden></p>
 <label>ชื่อผลงาน<input id="title" required maxlength="160"></label>
@@ -61,4 +61,4 @@ button{border:0;background:#ededea;padding:9px 15px;border-radius:12px;cursor:po
 </form>
 <aside><h2 id="count"></h2><div id="list"></div><p><a href="./recover.html" target="_blank" rel="noopener">กู้รูปที่เคยบันทึกในเว็บเดิม ↗</a></p></aside>
 </div></div></main>
-<script src="owner.js?v=manga5" defer></script></body></html>
+<script src="owner.js?v=collections1" defer></script></body></html>
