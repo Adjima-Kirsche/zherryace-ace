@@ -403,7 +403,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     {
       "id": "72857908-7a49-46b2-b189-022a92a502c5",
       "title": "HAIKYU CHIBI ANATOMY",
-      "category": "digital-artist",
+      "category": "drawing",
       "year": "2020",
       "medium": "",
       "description": "And sketching",
