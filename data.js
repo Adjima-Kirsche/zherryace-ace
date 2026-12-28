@@ -414,7 +414,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     {
       "id": "38920a63-08b0-4866-b5ee-4a479cc67c6f",
       "title": "Giorno clean sketch",
-      "category": "digital-artist",
+      "category": "portrait-art",
       "year": "2020",
       "medium": "",
       "description": "And sketching",
