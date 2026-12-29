@@ -158,6 +158,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "fec0ce62-144e-4754-9899-15510ec2ee75",
+      "title": "SHINY GENGAR GIGANTAMAX",
+      "category": "digital-artist",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/8d2a4795-2aaf-46ef-8877-f54d87ca13ca.jpg"
+    },
+    {
       "id": "c3c106de-76d4-4441-a8e0-d47b9257ea7e",
       "title": "SHINY GANGAR GIGANTAMAX",
       "category": "digital-artist",
