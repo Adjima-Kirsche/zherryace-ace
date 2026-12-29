@@ -158,6 +158,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "683f8bef-bb2b-47eb-8a33-aa206672fcd8",
+      "title": "DON GIORNO",
+      "category": "digital-artist",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/eb0dfe96-8891-4929-9f07-cae9b130efba.png"
+    },
+    {
       "id": "fec0ce62-144e-4754-9899-15510ec2ee75",
       "title": "SHINY GENGAR GIGANTAMAX",
       "category": "digital-artist",
