@@ -158,6 +158,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "c3c106de-76d4-4441-a8e0-d47b9257ea7e",
+      "title": "SHINY GANGAR GIGANTAMAX",
+      "category": "digital-artist",
+      "year": "2026",
+      "medium": "",
+      "description": "",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/d2968500-5e5b-4c4b-a0c1-cc0e9e6f0827.jpg"
+    },
+    {
       "id": "6511bddd-6043-4603-bc4a-5e32a8cfbd53",
       "title": "Pop Art portrait",
       "category": "portrait-art",
