@@ -202,17 +202,6 @@ window.DEFAULT_PORTFOLIO_DATA = {
       "image": "images/works/bbf5bbc5-f216-48a8-b6fe-147d8781e8df.jpg"
     },
     {
-      "id": "49b9af8c-77bd-47f8-b23a-b7f0eac25f3c",
-      "title": "Couple protrait",
-      "category": "portrait-art",
-      "year": "2026",
-      "medium": "",
-      "description": "",
-      "tags": [],
-      "featured": false,
-      "image": "images/works/f1efab0d-b6ba-41b6-9c2a-9e95cf37cd6c.jpg"
-    },
-    {
       "id": "f60ca544-fe73-42e9-96c0-dad26f1faba4",
       "title": "Wallet App",
       "category": "ux-ui",
