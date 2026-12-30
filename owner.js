@@ -334,7 +334,7 @@
   }
   $('unlock').onclick=()=>run(async()=>{
     const key=$('key').value.trim();$('key').value='';
-    if(self!==top || location.origin!=='https://adjima-kirsche.github.io') throw Error('เปิดจากเว็บพอร์ตจริงในแท็บใหม่เท่านั้น');
+    if(self!==top || !['https://adjima-kirsche.github.io','https://zherryace.in.th'].includes(location.origin)) throw Error('เปิดจากเว็บพอร์ตจริงในแท็บใหม่เท่านั้น');
     if(!key.startsWith('github_pat_')) throw Error('กรุณาใช้ Fine-grained token ของ GitHub');
     token=key;
     try{
