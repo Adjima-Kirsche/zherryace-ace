@@ -339,6 +339,8 @@
     token=key;
     try{
       const latest=await load();
+      // Exclude this browser after successful owner authentication; no token is stored.
+      try { localStorage.setItem('zherryace.visitor.owner.v1','1'); } catch {}
       const resume=snapshot && latest.head===snapshot.head;
       snapshot=latest;
       if(!resume) {
