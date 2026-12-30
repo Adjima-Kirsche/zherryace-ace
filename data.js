@@ -158,6 +158,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "c5ba65c2-b7ad-47ea-9867-0a217cfbc284",
+      "title": "Happy new year 2027",
+      "category": "digital-artist",
+      "year": "2026",
+      "medium": "",
+      "description": "Hope you guys have a great year all year long!\nHope you guys have a wonderful time throughout the year!",
+      "tags": [],
+      "featured": true,
+      "image": "images/works/7e31dae3-4b07-41e2-b00f-5197c433d4a3.jpg"
+    },
+    {
       "id": "683f8bef-bb2b-47eb-8a33-aa206672fcd8",
       "title": "DON GIORNO",
       "category": "digital-artist",
@@ -756,7 +767,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
       "medium": "",
       "description": "",
       "tags": [],
-      "featured": true,
+      "featured": false,
       "image": "images/works/c072a1f5-1d36-4bb8-a009-9e1dc6e53ad6.jpg"
     }
   ]
