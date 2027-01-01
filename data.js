@@ -158,6 +158,17 @@ window.DEFAULT_PORTFOLIO_DATA = {
   ],
   "works": [
     {
+      "id": "387fbcb9-cee7-4a5e-bcc1-87bc95b9f28a",
+      "title": "Moonlit Gate",
+      "category": "digital-artist",
+      "year": "2027",
+      "medium": "",
+      "description": "My original characters, a pair of oni. I tried a Japanese irezumi-inspired style this time: bold colors, thick lines, magnolias and waves, with a torii gate under the moon between them.",
+      "tags": [],
+      "featured": false,
+      "image": "images/works/0ac2ec99-df7f-4598-a8ed-a23efe59fa05.jpg"
+    },
+    {
       "id": "c5ba65c2-b7ad-47ea-9867-0a217cfbc284",
       "title": "Happy new year 2027",
       "category": "digital-artist",
